@@ -60,14 +60,12 @@
       min-height: 100vh;
     }
 
-    /* 溫潤圓滑的手帳標題與統一中英基線 */
     .font-hand {
       font-family: "Zen Maru Gothic", "ZCOOL XiaoWei", "Noto Serif TC", "Patrick Hand", sans-serif;
       font-weight: 700;
       letter-spacing: 0.03em;
     }
 
-    /* 軟萌手繪塗鴉風標題與隨性馬克筆底線/筆觸裝飾 */
     .doodle-title {
       font-family: "Zen Maru Gothic", "ZCOOL XiaoWei", "Noto Serif TC", "Patrick Hand", sans-serif;
       font-weight: 700;
@@ -75,37 +73,6 @@
       transform: rotate(-1.2deg);
       display: inline-block;
       position: relative;
-    }
-
-    .doodle-underline {
-      position: relative;
-      display: inline-block;
-      padding-bottom: 4px;
-      z-index: 1;
-    }
-
-    .doodle-underline::after {
-      content: "";
-      position: absolute;
-      left: -3%;
-      right: -3%;
-      bottom: 0px;
-      height: 9px;
-      border-radius: 999px;
-      background: rgba(244, 162, 140, 0.42);
-      transform: rotate(-1.2deg);
-      z-index: -1;
-    }
-
-    .doodle-sparkle {
-      font-family: "Indie Flower", "Gloria Hallelujah", "Patrick Hand", cursive;
-      display: inline-block;
-      animation: doodleWiggle 3.2s ease-in-out infinite;
-    }
-
-    @keyframes doodleWiggle {
-      0%, 100% { transform: rotate(-5deg) scale(1); }
-      50% { transform: rotate(7deg) scale(1.08); }
     }
 
     .healing-card {
@@ -116,7 +83,6 @@
       box-shadow: 0 10px 30px -10px rgba(140, 109, 94, 0.14);
     }
 
-    /* 活潑可愛的微動效按鈕 */
     .btn-bouncy {
       transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, background-color 0.2s ease;
     }
@@ -127,7 +93,6 @@
       transform: scale(0.96);
     }
 
-    /* 月曆格子交互與照片縮略背景 */
     .calendar-cell {
       aspect-ratio: 1 / 1.05;
       border-radius: 18px;
@@ -144,12 +109,10 @@
       box-shadow: 0 10px 22px -8px rgba(229, 139, 115, 0.28);
     }
 
-    /* 今天格子高亮光圈 */
     .today-ring {
       box-shadow: 0 0 0 2.5px #E58B73, 0 8px 20px -6px rgba(229, 139, 115, 0.35);
     }
 
-    /* 拍立得相框質感 */
     .polaroid-frame {
       background: #FFFFFF;
       padding: 10px 10px 16px 10px;
@@ -211,15 +174,15 @@
         <!-- 左側：雙人頭像與實時今日狀態 -->
         <div class="flex flex-col sm:flex-row sm:items-center gap-4">
           <div class="flex items-center justify-center sm:justify-start shrink-0">
-            <!-- v 頭像 -->
+            <!-- v 頭像（支援自定義照片或 Emoji） -->
             <button
               id="edit-v-btn"
               type="button"
-              title="點擊編輯 v 的頭像與今日狀態"
+              title="點擊編輯 v 的頭像照片與今日狀態"
               class="btn-bouncy group relative w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full bg-peachSoft border-2 border-peach shadow-healing flex items-center justify-center overflow-hidden cursor-pointer"
             >
-              <span id="avatar-v-content" class="text-3xl sm:text-4xl select-none">🌷</span>
-              <span class="absolute bottom-0 inset-x-0 bg-cocoa/70 text-white text-[10px] py-0.5 opacity-0 group-hover:opacity-100 transition">編輯 v</span>
+              <span id="avatar-v-content" class="w-full h-full flex items-center justify-center text-3xl sm:text-4xl select-none">🌷</span>
+              <span class="absolute bottom-0 inset-x-0 bg-cocoa/75 text-white text-[10px] py-0.5 opacity-0 group-hover:opacity-100 transition">換頭像</span>
             </button>
 
             <div class="mx-2.5 flex flex-col items-center">
@@ -227,15 +190,15 @@
               <span class="font-hand text-xl text-peachDeep leading-none mt-0.5">&amp;</span>
             </div>
 
-            <!-- i 頭像 -->
+            <!-- i 頭像（支援自定義照片或 Emoji） -->
             <button
               id="edit-i-btn"
               type="button"
-              title="點擊編輯 i 的頭像與今日狀態"
+              title="點擊編輯 i 的頭像照片與今日狀態"
               class="btn-bouncy group relative w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full bg-lemonSoft border-2 border-honey/70 shadow-healing flex items-center justify-center overflow-hidden cursor-pointer"
             >
-              <span id="avatar-i-content" class="text-3xl sm:text-4xl select-none">🧸</span>
-              <span class="absolute bottom-0 inset-x-0 bg-cocoa/70 text-white text-[10px] py-0.5 opacity-0 group-hover:opacity-100 transition">編輯 i</span>
+              <span id="avatar-i-content" class="w-full h-full flex items-center justify-center text-3xl sm:text-4xl select-none">🧸</span>
+              <span class="absolute bottom-0 inset-x-0 bg-cocoa/75 text-white text-[10px] py-0.5 opacity-0 group-hover:opacity-100 transition">換頭像</span>
             </button>
           </div>
 
@@ -611,7 +574,7 @@
     </section>
   </div>
 
-  <!-- ==================== 彈窗 1：寫日常 / 補記這一天 Modal ==================== -->
+  <!-- ==================== 彈窗 1：寫日常 / 補記這一天 Modal（支持多圖 + 文字選填 + 18種心情） ==================== -->
   <div id="diary-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-cocoa/45 backdrop-blur-sm p-3.5 overflow-y-auto">
     <div class="healing-card w-full max-w-lg p-5 sm:p-6 my-auto">
       <div class="flex items-center justify-between pb-3 mb-4 border-b border-peach/25">
@@ -667,10 +630,10 @@
           </div>
         </div>
 
-        <!-- 心情與彩色小膠囊標籤 -->
+        <!-- 心情（擴充至 18 種）與彩色小膠囊標籤 -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="diary-mood-select" class="block text-xs font-bold text-cocoaMuted mb-1">心情小表情</label>
+            <label for="diary-mood-select" class="block text-xs font-bold text-cocoaMuted mb-1">心情小表情（18種情緒）</label>
             <select
               id="diary-mood-select"
               class="w-full bg-apricotBg border border-peach/35 rounded-xl px-3 py-2 text-sm text-cocoa focus:outline-none focus:ring-2 focus:ring-peachDeep/40 cursor-pointer"
@@ -680,6 +643,18 @@
               <option value="🫶 很想你">🫶 很想你</option>
               <option value="🫧 愜意治癒">🫧 愜意治癒</option>
               <option value="😂 笑到打鳴">😂 笑到打鳴</option>
+              <option value="🥳 開心到飛起">🥳 開心到飛起</option>
+              <option value="🥺 求抱抱">🥺 求抱抱</option>
+              <option value="🤤 吃貨滿足">🤤 吃貨滿足</option>
+              <option value="😴 困困充電中">😴 困困充電中</option>
+              <option value="🫠 融化心動">🫠 融化心動</option>
+              <option value="✨ 充滿期待">✨ 充滿期待</option>
+              <option value="😌 歲月靜好">😌 歲月靜好</option>
+              <option value="💪 努力搬磚中">💪 努力搬磚中</option>
+              <option value="🤯 忙到頭暈">🤯 忙到頭暈</option>
+              <option value="😤 小小生氣">😤 小小生氣</option>
+              <option value="🌧️ 有點低落">🌧️ 有點低落</option>
+              <option value="🤒 需要貼貼照顧">🤒 需要貼貼照顧</option>
               <option value="🌙 溫柔晚安">🌙 溫柔晚安</option>
             </select>
           </div>
@@ -696,51 +671,59 @@
               <option value="#小確幸">#小確幸</option>
               <option value="#一起旅行">#一起旅行</option>
               <option value="#想你啦">#想你啦</option>
+              <option value="#隨手拍">#隨手拍</option>
             </select>
           </div>
         </div>
 
-        <!-- 正文 -->
+        <!-- 正文（選填，不必強制寫日常文字） -->
         <div>
-          <label for="diary-content-input" class="block text-xs font-bold text-cocoaMuted mb-1">日常文字</label>
+          <label for="diary-content-input" class="block text-xs font-bold text-cocoaMuted mb-1">日常文字（選填，只傳照片或心情也能保存）</label>
           <textarea
             id="diary-content-input"
             rows="3"
-            required
-            placeholder="記下今天的小美好、一起吃的美食或想對對方說的話..."
+            placeholder="可以隨手寫幾句，也可以留空直接發照片或心情打卡～"
             class="w-full bg-apricotBg border border-peach/35 rounded-2xl p-3 text-sm text-cocoa placeholder:text-cocoaMuted/70 focus:outline-none focus:ring-2 focus:ring-peachDeep/40"
           ></textarea>
         </div>
 
-        <!-- 照片上傳 -->
+        <!-- 多張照片上傳 -->
         <div class="bg-apricotBg/80 border border-peach/30 rounded-2xl p-3 space-y-2.5">
           <div class="flex items-center justify-between flex-wrap gap-2">
-            <span class="text-xs font-bold text-cocoa">📷 添加照片（會作為月曆當天的回憶底圖）</span>
+            <span class="text-xs font-bold text-cocoa">📷 添加照片（可選多張，最多 6 張）</span>
             <div class="flex items-center gap-1.5">
               <label class="btn-bouncy text-xs px-3 py-1 rounded-xl bg-white hover:bg-peachSoft border border-peach/40 cursor-pointer text-cocoa font-bold">
-                上傳照片
-                <input id="diary-file-input" type="file" accept="image/*" class="hidden" />
+                ＋ 選擇多張照片
+                <input id="diary-file-input" type="file" accept="image/*" multiple class="hidden" />
               </label>
               <button
                 id="clear-diary-photo-btn"
                 type="button"
                 class="text-xs px-2.5 py-1 rounded-xl bg-white text-cocoaMuted border border-peach/30 cursor-pointer"
               >
-                清除
+                全部清除
               </button>
             </div>
           </div>
 
-          <input
-            id="diary-photo-url-input"
-            type="url"
-            placeholder="或粘貼圖片鏈接 (https://...)"
-            class="w-full bg-white border border-peach/30 rounded-xl px-3 py-1.5 text-xs text-cocoa focus:outline-none"
-          />
-
-          <div id="diary-photo-preview-box" class="hidden">
-            <img id="diary-photo-preview-img" src="" alt="照片預覽" class="w-full max-h-40 object-cover rounded-xl border border-peach/40" />
+          <div class="flex items-center gap-1.5">
+            <input
+              id="diary-photo-url-input"
+              type="url"
+              placeholder="或粘貼圖片鏈接 (https://...)"
+              class="flex-1 bg-white border border-peach/30 rounded-xl px-3 py-1.5 text-xs text-cocoa focus:outline-none"
+            />
+            <button
+              id="add-diary-url-btn"
+              type="button"
+              class="btn-bouncy text-xs px-3 py-1.5 rounded-xl bg-peachSoft text-peachDeep font-bold cursor-pointer shrink-0"
+            >
+              添加
+            </button>
           </div>
+
+          <!-- 多圖預覽網格 -->
+          <div id="diary-photo-preview-box" class="hidden grid grid-cols-3 gap-2 pt-1"></div>
         </div>
 
         <!-- 一鍵同步到首頁簽名勾選框 -->
@@ -940,19 +923,44 @@
     </div>
   </div>
 
-  <!-- ==================== 彈窗 5：編輯 v / i 頭像與今日狀態 Modal ==================== -->
-  <div id="profile-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-cocoa/45 backdrop-blur-sm p-4">
-    <div class="healing-card w-full max-w-md p-5 sm:p-6">
+  <!-- ==================== 彈窗 5：編輯 v / i 頭像（支援自定義照片或 Emoji）與今日狀態 Modal ==================== -->
+  <div id="profile-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-cocoa/45 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="healing-card w-full max-w-md p-5 sm:p-6 my-auto">
       <div class="flex items-center justify-between pb-3 mb-4 border-b border-peach/25">
         <h3 id="profile-modal-title" class="doodle-title text-2xl text-cocoa">編輯個人頭像與今日狀態</h3>
         <button type="button" data-close-modal="profile-modal" class="text-cocoaMuted hover:text-cocoa text-xl px-2 cursor-pointer">✕</button>
       </div>
       <form id="profile-form" class="space-y-4">
         <input type="hidden" id="profile-target-person" value="v" />
+
+        <!-- 當前頭像預覽 + 上傳自定義照片按鈕 -->
+        <div class="flex items-center gap-3.5 bg-apricotBg/80 p-3.5 rounded-2xl border border-peach/30">
+          <div id="profile-avatar-preview" class="w-16 h-16 rounded-full bg-white border-2 border-peach flex items-center justify-center text-3xl overflow-hidden shrink-0 shadow-xs">
+            🌷
+          </div>
+          <div class="space-y-1.5 flex-1">
+            <div class="text-xs font-bold text-cocoa">自定義照片頭像</div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="btn-bouncy text-xs px-3 py-1.5 rounded-xl bg-peachDeep text-white font-bold cursor-pointer shadow-xs">
+                📷 上傳照片
+                <input id="profile-avatar-file-input" type="file" accept="image/*" class="hidden" />
+              </label>
+              <button
+                id="reset-avatar-emoji-btn"
+                type="button"
+                class="text-xs px-2.5 py-1.5 rounded-xl bg-white text-cocoaMuted border border-peach/35 cursor-pointer"
+              >
+                改用表情徽章
+              </button>
+            </div>
+          </div>
+        </div>
+
         <div>
-          <label class="block text-xs font-bold text-cocoaMuted mb-2">選擇專屬可愛徽章</label>
+          <label class="block text-xs font-bold text-cocoaMuted mb-2">或選擇專屬可愛徽章</label>
           <div id="avatar-emoji-choices" class="grid grid-cols-6 gap-2"></div>
         </div>
+
         <div>
           <label for="profile-status-input" class="block text-xs font-bold text-cocoaMuted mb-1">今日狀態簽名</label>
           <input
@@ -1045,7 +1053,7 @@
         <button type="button" data-close-modal="room-modal" class="text-cocoaMuted hover:text-cocoa text-xl px-2 cursor-pointer">✕</button>
       </div>
       <div class="space-y-3 text-xs sm:text-sm text-cocoaMuted">
-        <p>v 和 i 在各自設備上使用相同的<strong>情侶暗號</strong>並接入 Firebase，即可實現月曆動態、願望完成照和定時悄悄話的實時同步。</p>
+        <p>v 和 i 在各自設備上使用相同的<strong>情侶暗號</strong>，即可實現月曆動態、願望完成照和定時悄悄話的實時同步。</p>
         <form id="room-settings-form" class="space-y-3">
           <div>
             <label for="room-code-input" class="block text-xs font-bold text-cocoa mb-1">情侶暗號（Room ID）</label>
@@ -1058,7 +1066,7 @@
             />
           </div>
           <div>
-            <label for="firebase-config-json-input" class="block text-xs font-bold text-cocoa mb-1">Firebase 配置 JSON（若當前環境未自帶，可粘貼在此）</label>
+            <label for="firebase-config-json-input" class="block text-xs font-bold text-cocoa mb-1">自定義 Firebase 配置 JSON（已內置默認配置，留空即可）</label>
             <textarea
               id="firebase-config-json-input"
               rows="4"
@@ -1117,10 +1125,10 @@
       '#週末約會': 'bg-lemonSoft text-amber-700 border-amber-200',
       '#小確幸': 'bg-mintSoft text-emerald-700 border-emerald-200',
       '#一起旅行': 'bg-skySoft text-sky-700 border-sky-200',
-      '#想你啦': 'bg-rose-50 text-rose-600 border-rose-200'
+      '#想你啦': 'bg-rose-50 text-rose-600 border-rose-200',
+      '#隨手拍': 'bg-orange-50 text-orange-600 border-orange-200'
     };
 
-    // 優雅內嵌 SVG 溫馨回憶插畫
     function createCozyIllustrationDataUrl(title, subtitle, bg1, bg2, emoji) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560">
         <defs>
@@ -1239,7 +1247,7 @@
           author: 'v',
           mood: '☀️ 元氣滿滿',
           content: '早上出門前收到 i 提前點好的熱拿鐵，杯套上還貼了「早安小可愛」的便利貼，一整天心情都被點亮啦！',
-          photo: null,
+          photos: [],
           tag: '#小確幸',
           likes: ['i'],
           comments: [
@@ -1253,7 +1261,7 @@
           author: 'i',
           mood: '🥰 甜滋滋',
           content: '下班接上 v 去吃了念叨好久的壽喜燒，熱氣騰騰的鍋子旁邊是笑眼彎彎的你，拍一張留作紀念！',
-          photo: SAMPLE_PHOTO_DINNER,
+          photos: [SAMPLE_PHOTO_DINNER],
           tag: '#晚飯日常',
           likes: ['v', 'i'],
           comments: []
@@ -1265,7 +1273,7 @@
           author: 'v',
           mood: '🫧 愜意治癒',
           content: '傍晚一起去江邊看橘子海日落，晚風吹得剛剛好，牽著手慢慢走回家。',
-          photo: SAMPLE_PHOTO_SUNSET,
+          photos: [SAMPLE_PHOTO_SUNSET],
           tag: '#週末約會',
           likes: ['i'],
           comments: []
@@ -1277,7 +1285,7 @@
           author: 'i',
           mood: '🫶 很想你',
           content: '睡前翻相冊看到上次一起拼圖拍的照片，突然好期待下一次短途旅行。',
-          photo: null,
+          photos: [],
           tag: '#想你啦',
           likes: ['v'],
           comments: []
@@ -1372,7 +1380,8 @@
     let selectedDateStr = getTodayStr();
     let activeView = 'calendar';
 
-    let diaryPhotoData = null;
+    // 多張照片陣列
+    let diaryPhotosList = [];
     let wishPhotoData = null;
 
     let db = null;
@@ -1389,6 +1398,23 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    function isImageAvatar(val) {
+      return typeof val === 'string' && (val.startsWith('data:image/') || val.startsWith('http://') || val.startsWith('https://'));
+    }
+
+    function renderAvatarInnerHtml(avatarVal, fallbackEmoji, imgClass = 'w-full h-full object-cover') {
+      if (isImageAvatar(avatarVal)) {
+        return `<img src="${escapeHtml(avatarVal)}" alt="頭像" class="${imgClass}" />`;
+      }
+      return escapeHtml(avatarVal || fallbackEmoji);
+    }
+
+    function getEntryPhotos(entry) {
+      if (Array.isArray(entry.photos) && entry.photos.length > 0) return entry.photos;
+      if (entry.photo) return [entry.photo];
+      return [];
     }
 
     function showToast(message, type = 'info') {
@@ -1409,7 +1435,7 @@
       }, 2800);
     }
 
-    function compressImageFile(file, maxWidth = 960, quality = 0.78) {
+    function compressImageFile(file, maxWidth = 840, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onerror = reject;
@@ -1447,13 +1473,15 @@
     }
 
     function parseEnvFirebaseConfig() {
-      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-        try {
-          const parsed = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
-          if (parsed && parsed.apiKey && parsed.projectId) return parsed;
-        } catch (e) {}
-      }
-      return {apiKey:"AIzaSyBuiFt1KNhjld_uyc27AXJxak5aKD7UvKA",authDomain:"v-and-i-0901.firebaseapp.com",projectId:"v-and-i-0901",storageBucket:"v-and-i-0901.firebasestorage.app",messagingSenderId:"62663055620",appId:"1:62663055620:web:5522383ca5158644645851"};
+      return {
+        apiKey: "AIzaSyBuiFt1KNhjld_uyc27AXJxak5aKD7UvKA",
+        authDomain: "v-and-i-0901.firebaseapp.com",
+        projectId: "v-and-i-0901",
+        storageBucket: "v-and-i-0901.firebasestorage.app",
+        messagingSenderId: "62663055620",
+        appId: "1:62663055620:web:5522383ca5158644645851",
+        measurementId: "G-KQED7SB0R4"
+      };
     }
 
     function openModal(id) {
@@ -1554,6 +1582,7 @@
                 await setDoc(profileDocRef(), getDefaultProfile()).catch(() => {});
               }
               renderHeader();
+              if (activeView === 'day-detail') renderDayDetail();
             },
             (err) => console.error(err)
           )
@@ -1638,20 +1667,26 @@
         i: { ...appState.profile.i, ...(partial.i || {}) }
       };
       renderHeader();
+      if (activeView === 'day-detail') renderDayDetail();
 
       if (isCloudConnected && db && authUser) {
-        await setDoc(profileDocRef(), appState.profile, { merge: true }).catch((e) => console.error(e));
+        await setDoc(profileDocRef(), appState.profile, { merge: true }).catch((e) => {
+          console.error(e);
+          showToast('頭像同步失敗，請試著選小一點的照片', 'warn');
+        });
       }
     }
 
     async function saveDiaryEntry(entry, syncStatusToHeader) {
+      const photosArr = Array.isArray(entry.photos) ? entry.photos : [];
       const payload = {
         date: entry.date,
         createdAt: entry.createdAt,
         author: entry.author,
         mood: entry.mood,
-        content: entry.content,
-        photo: entry.photo || null,
+        content: entry.content || '',
+        photo: photosArr[0] || null,
+        photos: photosArr,
         tag: entry.tag,
         likes: [],
         comments: []
@@ -1663,7 +1698,8 @@
           showToast('已記錄並同步到戀愛月曆 ✨', 'success');
         } catch (err) {
           console.error(err);
-          showToast('同步寫入失敗，請檢查網絡或配置', 'warn');
+          showToast('照片總大小超過雲端單條上限，請減少幾張照片再試', 'warn');
+          return;
         }
       } else {
         appState.diaries.push({ id: `local-${Date.now()}`, ...payload });
@@ -1673,7 +1709,8 @@
       }
 
       if (syncStatusToHeader) {
-        const snippet = entry.content.length > 26 ? `${entry.content.slice(0, 26)}...` : entry.content;
+        const rawText = entry.content ? entry.content : (photosArr.length > 0 ? `分享了 ${photosArr.length} 張日常照片` : '更新了今日心情');
+        const snippet = rawText.length > 26 ? `${rawText.slice(0, 26)}...` : rawText;
         const moodPrefix = entry.mood ? `${entry.mood.split(' ')[0]} ` : '';
         await updateProfile({
           [entry.author]: {
@@ -1855,8 +1892,8 @@
 
     function renderHeader() {
       const { startDate, v, i } = appState.profile;
-      document.getElementById('avatar-v-content').textContent = v.avatar || '🌷';
-      document.getElementById('avatar-i-content').textContent = i.avatar || '🧸';
+      document.getElementById('avatar-v-content').innerHTML = renderAvatarInnerHtml(v.avatar, '🌷');
+      document.getElementById('avatar-i-content').innerHTML = renderAvatarInnerHtml(i.avatar, '🧸');
       document.getElementById('status-v-text').textContent = v.status || '今天也很想你～';
       document.getElementById('status-i-text').textContent = i.status || '時刻準備出發～';
 
@@ -1911,8 +1948,10 @@
         const milestone = milestonesByDate[dateStr];
         const isToday = dateStr === todayStr;
 
-        const photoEntry = dayEntries.find((e) => e.photo);
-        const hasPhoto = Boolean(photoEntry && photoEntry.photo);
+        // 匯總當天所有照片，取第一張作為月曆底圖
+        const allDayPhotos = dayEntries.flatMap((e) => getEntryPhotos(e));
+        const coverPhoto = allDayPhotos[0] || null;
+        const hasPhoto = Boolean(coverPhoto);
 
         const count = dayEntries.length;
         const dotCount = Math.min(count, 3);
@@ -1928,8 +1967,12 @@
           ? `<span title="${escapeHtml(milestone.title)}" class="text-xs sm:text-sm leading-none drop-shadow-xs">❤️</span>`
           : '';
 
+        const photoCountBadge = allDayPhotos.length > 1
+          ? `<span class="font-num text-[9px] font-bold bg-black/45 text-white px-1.5 py-0.2 rounded-full leading-tight">${allDayPhotos.length}圖</span>`
+          : '';
+
         const bgStyle = hasPhoto
-          ? `style="background-image: linear-gradient(to bottom, rgba(46, 31, 24, 0.34), rgba(46, 31, 24, 0.48)), url('${escapeHtml(photoEntry.photo)}'); background-size: cover; background-position: center;"`
+          ? `style="background-image: linear-gradient(to bottom, rgba(46, 31, 24, 0.34), rgba(46, 31, 24, 0.48)), url('${escapeHtml(coverPhoto)}'); background-size: cover; background-position: center;"`
           : '';
 
         const cellColorClasses = hasPhoto
@@ -1949,7 +1992,10 @@
               <span class="font-num text-xs sm:text-base font-extrabold leading-none ${isToday && !hasPhoto ? 'text-peachDeep' : ''}">
                 ${day}
               </span>
-              ${heartBadgeHtml}
+              <div class="flex items-center gap-0.5">
+                ${photoCountBadge}
+                ${heartBadgeHtml}
+              </div>
             </div>
 
             <div class="flex items-center justify-center gap-1 min-h-[10px] w-full">
@@ -2006,26 +2052,57 @@
       listEl.innerHTML = entries
         .map((post) => {
           const isV = post.author === 'v';
-          const avatar = isV ? (appState.profile.v.avatar || '🌷') : (appState.profile.i.avatar || '🧸');
+          const avatarVal = isV ? appState.profile.v.avatar : appState.profile.i.avatar;
+          const avatarHtml = renderAvatarInnerHtml(avatarVal, isV ? '🌷' : '🧸');
           const timeStr = post.createdAt ? formatTimeHHMM(post.createdAt) : '';
           const tagClass = TAG_STYLES[post.tag] || 'bg-peachSoft text-peachDeep border-peach/40';
           const likesArr = Array.isArray(post.likes) ? post.likes : [];
           const vLiked = likesArr.includes('v');
           const iLiked = likesArr.includes('i');
           const commentsArr = Array.isArray(post.comments) ? post.comments : [];
+          const photos = getEntryPhotos(post);
 
-          const photoBlock = post.photo
-            ? `<div class="mt-3">
-                 <button
-                   type="button"
-                   data-zoom-photo="${escapeHtml(post.photo)}"
-                   data-zoom-caption="${escapeHtml(`${selectedDateStr} ${timeStr} · ${post.author} 的回憶照片`)}"
-                   class="group relative block w-full overflow-hidden rounded-2xl border border-peach/35 cursor-zoom-in"
-                 >
-                   <img src="${escapeHtml(post.photo)}" alt="回憶照片" class="w-full max-h-80 object-cover transition duration-300 group-hover:scale-[1.02]" />
-                   <span class="absolute bottom-2.5 right-2.5 bg-cocoa/65 text-white text-[11px] px-2.5 py-1 rounded-full">🔍 點擊放大</span>
-                 </button>
-               </div>`
+          // 支援單圖或多圖網格展示
+          let photoBlock = '';
+          if (photos.length === 1) {
+            photoBlock = `
+              <div class="mt-3">
+                <button
+                  type="button"
+                  data-zoom-photo="${escapeHtml(photos[0])}"
+                  data-zoom-caption="${escapeHtml(`${selectedDateStr} ${timeStr} · ${post.author} 的回憶照片`)}"
+                  class="group relative block w-full overflow-hidden rounded-2xl border border-peach/35 cursor-zoom-in"
+                >
+                  <img src="${escapeHtml(photos[0])}" alt="回憶照片" class="w-full max-h-80 object-cover transition duration-300 group-hover:scale-[1.02]" />
+                  <span class="absolute bottom-2.5 right-2.5 bg-cocoa/65 text-white text-[11px] px-2.5 py-1 rounded-full">🔍 點擊放大</span>
+                </button>
+              </div>
+            `;
+          } else if (photos.length > 1) {
+            const gridCols = photos.length === 2 ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-3';
+            photoBlock = `
+              <div class="mt-3 grid ${gridCols} gap-2">
+                ${photos
+                  .map(
+                    (pUrl, idx) => `
+                  <button
+                    type="button"
+                    data-zoom-photo="${escapeHtml(pUrl)}"
+                    data-zoom-caption="${escapeHtml(`${selectedDateStr} ${timeStr} · ${post.author} 的回憶照片 (${idx + 1}/${photos.length})`)}"
+                    class="group relative block w-full aspect-square overflow-hidden rounded-2xl border border-peach/35 cursor-zoom-in"
+                  >
+                    <img src="${escapeHtml(pUrl)}" alt="回憶照片 ${idx + 1}" class="w-full h-full object-cover transition duration-300 group-hover:scale-105" />
+                    <span class="font-num absolute bottom-1.5 right-1.5 bg-cocoa/60 text-white text-[10px] px-2 py-0.5 rounded-full">${idx + 1}/${photos.length}</span>
+                  </button>
+                `
+                  )
+                  .join('')}
+              </div>
+            `;
+          }
+
+          const contentHtml = post.content && post.content.trim()
+            ? `<p class="text-sm sm:text-base text-cocoa leading-relaxed whitespace-pre-line">${escapeHtml(post.content)}</p>`
             : '';
 
           const commentsBlock = commentsArr
@@ -2044,8 +2121,8 @@
             <article class="bg-apricotBg/80 border border-peach/30 rounded-3xl p-4 sm:p-5 space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5">
-                  <div class="w-10 h-10 rounded-full ${isV ? 'bg-peachSoft border-peach' : 'bg-lemonSoft border-honey/60'} border flex items-center justify-center text-lg">
-                    ${avatar}
+                  <div class="w-10 h-10 rounded-full ${isV ? 'bg-peachSoft border-peach' : 'bg-lemonSoft border-honey/60'} border flex items-center justify-center text-lg overflow-hidden shrink-0">
+                    ${avatarHtml}
                   </div>
                   <div>
                     <div class="flex items-center gap-2 flex-wrap">
@@ -2065,7 +2142,7 @@
                 </button>
               </div>
 
-              <p class="text-sm sm:text-base text-cocoa leading-relaxed whitespace-pre-line">${escapeHtml(post.content)}</p>
+              ${contentHtml}
 
               ${photoBlock}
 
@@ -2360,12 +2437,37 @@
     }
 
     // -------------------- 9. 事件綁定與交互初始化 --------------------
+    function renderDiaryPhotoPreviews() {
+      const box = document.getElementById('diary-photo-preview-box');
+      if (diaryPhotosList.length === 0) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+      box.classList.remove('hidden');
+      box.innerHTML = diaryPhotosList
+        .map(
+          (src, idx) => `
+          <div class="relative aspect-square rounded-xl overflow-hidden border border-peach/40 bg-white">
+            <img src="${escapeHtml(src)}" alt="預覽 ${idx + 1}" class="w-full h-full object-cover" />
+            <button
+              type="button"
+              data-remove-diary-photo="${idx}"
+              class="absolute top-1 right-1 w-5 h-5 rounded-full bg-cocoa/75 text-white text-[11px] flex items-center justify-center cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+        `
+        )
+        .join('');
+    }
+
     function openDiaryComposerForDate(targetDateStr) {
       const form = document.getElementById('diary-form');
       form.reset();
-      diaryPhotoData = null;
-      document.getElementById('diary-photo-preview-box').classList.add('hidden');
-      document.getElementById('diary-photo-preview-img').src = '';
+      diaryPhotosList = [];
+      renderDiaryPhotoPreviews();
 
       const isToday = targetDateStr === getTodayStr();
       document.getElementById('diary-modal-title').innerHTML = isToday
@@ -2497,36 +2599,60 @@
         });
       });
 
+      // 多張照片選擇與壓縮
       document.getElementById('diary-file-input').addEventListener('change', async (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        try {
-          diaryPhotoData = await compressImageFile(file);
-          document.getElementById('diary-photo-url-input').value = '';
-          document.getElementById('diary-photo-preview-img').src = diaryPhotoData;
-          document.getElementById('diary-photo-preview-box').classList.remove('hidden');
-        } catch (err) {
-          showToast('圖片處理失敗，請重試', 'warn');
+        const files = Array.from(e.target.files || []);
+        if (files.length === 0) return;
+        const remain = 6 - diaryPhotosList.length;
+        if (remain <= 0) {
+          showToast('單條日常最多添加 6 張照片哦', 'warn');
+          e.target.value = '';
+          return;
         }
+        const slice = files.slice(0, remain);
+        try {
+          for (const file of slice) {
+            const compressed = await compressImageFile(file, 780, 0.7);
+            diaryPhotosList.push(compressed);
+          }
+          renderDiaryPhotoPreviews();
+          if (files.length > remain) {
+            showToast('已自動截取前 6 張照片', 'info');
+          }
+        } catch (err) {
+          showToast('部分圖片處理失敗，請重試', 'warn');
+        }
+        e.target.value = '';
       });
 
-      document.getElementById('diary-photo-url-input').addEventListener('input', (e) => {
-        const val = e.target.value.trim();
-        if (val) {
-          diaryPhotoData = val;
-          document.getElementById('diary-photo-preview-img').src = val;
-          document.getElementById('diary-photo-preview-box').classList.remove('hidden');
-        } else {
-          diaryPhotoData = null;
-          document.getElementById('diary-photo-preview-box').classList.add('hidden');
+      // 添加圖片 URL
+      document.getElementById('add-diary-url-btn').addEventListener('click', () => {
+        const input = document.getElementById('diary-photo-url-input');
+        const val = input.value.trim();
+        if (!val) return;
+        if (diaryPhotosList.length >= 6) {
+          showToast('單條日常最多添加 6 張照片哦', 'warn');
+          return;
         }
+        diaryPhotosList.push(val);
+        input.value = '';
+        renderDiaryPhotoPreviews();
+      });
+
+      // 刪除單張預覽照片
+      document.getElementById('diary-photo-preview-box').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-remove-diary-photo]');
+        if (!btn) return;
+        const idx = Number(btn.dataset.removeDiaryPhoto);
+        diaryPhotosList.splice(idx, 1);
+        renderDiaryPhotoPreviews();
       });
 
       document.getElementById('clear-diary-photo-btn').addEventListener('click', () => {
-        diaryPhotoData = null;
+        diaryPhotosList = [];
         document.getElementById('diary-file-input').value = '';
         document.getElementById('diary-photo-url-input').value = '';
-        document.getElementById('diary-photo-preview-box').classList.add('hidden');
+        renderDiaryPhotoPreviews();
       });
 
       document.getElementById('diary-form').addEventListener('submit', async (e) => {
@@ -2539,8 +2665,6 @@
         const content = document.getElementById('diary-content-input').value.trim();
         const syncStatus = document.getElementById('sync-today-status-checkbox').checked;
 
-        if (!content) return;
-
         await saveDiaryEntry(
           {
             date: dateStr,
@@ -2549,7 +2673,7 @@
             mood,
             tag,
             content,
-            photo: diaryPhotoData || null
+            photos: [...diaryPhotosList]
           },
           syncStatus
         );
@@ -2682,31 +2806,60 @@
         if (delBtn) await deleteWhisper(delBtn.dataset.deleteWhisper);
       });
 
+      // -------------------- 頭像（照片或 Emoji）與個人狀態編輯 --------------------
       const choicesContainer = document.getElementById('avatar-emoji-choices');
       choicesContainer.innerHTML = AVATAR_EMOJIS.map(
         (em) =>
           `<button type="button" data-emoji-choice="${em}" class="emoji-choice-btn h-10 rounded-xl bg-apricotBg hover:bg-peachSoft text-xl flex items-center justify-center border border-peach/30 cursor-pointer">${em}</button>`
       ).join('');
 
-      let chosenEmoji = '🌷';
+      let chosenAvatarValue = '🌷';
+
+      function refreshProfileAvatarPreview() {
+        const previewEl = document.getElementById('profile-avatar-preview');
+        previewEl.innerHTML = renderAvatarInnerHtml(chosenAvatarValue, '🌷');
+        document.querySelectorAll('.emoji-choice-btn').forEach((b) => {
+          const isMatch = !isImageAvatar(chosenAvatarValue) && b.dataset.emojiChoice === chosenAvatarValue;
+          b.classList.toggle('ring-2', isMatch);
+          b.classList.toggle('ring-peachDeep', isMatch);
+          b.classList.toggle('bg-peachSoft', isMatch);
+        });
+      }
+
       choicesContainer.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-emoji-choice]');
         if (!btn) return;
-        chosenEmoji = btn.dataset.emojiChoice;
-        document.querySelectorAll('.emoji-choice-btn').forEach((b) => b.classList.remove('ring-2', 'ring-peachDeep', 'bg-peachSoft'));
-        btn.classList.add('ring-2', 'ring-peachDeep', 'bg-peachSoft');
+        chosenAvatarValue = btn.dataset.emojiChoice;
+        refreshProfileAvatarPreview();
+      });
+
+      document.getElementById('profile-avatar-file-input').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          // 頭像壓縮為 256px 圓形高清小圖，確保雲端即時秒同步
+          chosenAvatarValue = await compressImageFile(file, 256, 0.8);
+          refreshProfileAvatarPreview();
+          showToast('已選好自定義頭像照片 ✨', 'info');
+        } catch (err) {
+          showToast('頭像圖片處理失敗，請重試', 'warn');
+        }
+        e.target.value = '';
+      });
+
+      document.getElementById('reset-avatar-emoji-btn').addEventListener('click', () => {
+        const person = document.getElementById('profile-target-person').value;
+        chosenAvatarValue = person === 'v' ? '🌷' : '🧸';
+        refreshProfileAvatarPreview();
       });
 
       function openProfileEditor(person) {
         document.getElementById('profile-target-person').value = person;
         document.getElementById('profile-modal-title').textContent = `編輯 ${person} 的頭像與今日狀態`;
-        const current = appState.profile[person] || { avatar: '🌷', status: '' };
-        chosenEmoji = current.avatar || '🌷';
+        const current = appState.profile[person] || { avatar: person === 'v' ? '🌷' : '🧸', status: '' };
+        chosenAvatarValue = current.avatar || (person === 'v' ? '🌷' : '🧸');
         document.getElementById('profile-status-input').value = current.status || '';
-        document.querySelectorAll('.emoji-choice-btn').forEach((b) => {
-          b.classList.toggle('ring-2', b.dataset.emojiChoice === chosenEmoji);
-          b.classList.toggle('ring-peachDeep', b.dataset.emojiChoice === chosenEmoji);
-        });
+        refreshProfileAvatarPreview();
         openModal('profile-modal');
       }
 
@@ -2719,9 +2872,9 @@
         e.preventDefault();
         const person = document.getElementById('profile-target-person').value;
         const status = document.getElementById('profile-status-input').value.trim();
-        await updateProfile({ [person]: { avatar: chosenEmoji, status } });
+        await updateProfile({ [person]: { avatar: chosenAvatarValue, status } });
         closeModal('profile-modal');
-        showToast(`已更新 ${person} 的今日狀態`, 'success');
+        showToast(`已更新 ${person} 的頭像與今日狀態`, 'success');
       });
 
       document.getElementById('edit-start-date-btn').addEventListener('click', () => {
