@@ -1,0 +1,2804 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>v &amp; i 的戀愛日記</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Nunito:wght@600;700;800&family=Patrick+Hand&family=Quicksand:wght@600;700&family=ZCOOL+XiaoWei&family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFFBF5',
+            apricotBg: '#FDECE0',
+            cardWarm: '#FFFFFF',
+            peach: '#F4A28C',
+            peachDeep: '#E58B73',
+            peachSoft: '#FDECE6',
+            cocoa: '#5C4438',
+            cocoaMuted: '#8C6D5E',
+            honey: '#E8A856',
+            sage: '#7EA186',
+            lavenderSoft: '#EFEAF8',
+            mintSoft: '#E7F4EC',
+            skySoft: '#E8F2FA',
+            lemonSoft: '#FDF5DF'
+          },
+          fontFamily: {
+            sans: ['"Zen Maru Gothic"', '"Noto Sans TC"', '"PingFang TC"', '"Microsoft JhengHei"', 'system-ui', 'sans-serif'],
+            serif: ['"Noto Serif TC"', '"ZCOOL XiaoWei"', 'Georgia', 'serif'],
+            hand: ['"Zen Maru Gothic"', '"ZCOOL XiaoWei"', '"Noto Serif TC"', '"Patrick Hand"', 'sans-serif'],
+            doodle: ['"Zen Maru Gothic"', '"ZCOOL XiaoWei"', '"Patrick Hand"', 'sans-serif'],
+            cute: ['"Zen Maru Gothic"', '"Noto Sans TC"', '"Quicksand"', 'sans-serif'],
+            num: ['"Quicksand"', '"Nunito"', '"Zen Maru Gothic"', 'sans-serif']
+          },
+          boxShadow: {
+            healing: '0 10px 30px -10px rgba(140, 109, 94, 0.14)',
+            healingHover: '0 16px 36px -12px rgba(229, 139, 115, 0.24)',
+            softInner: 'inset 0 2px 6px rgba(140, 109, 94, 0.06)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: "Zen Maru Gothic", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background-color: #FFFBF5;
+      background-image:
+        radial-gradient(at 10% 6%, rgba(253, 236, 224, 0.92) 0px, transparent 44%),
+        radial-gradient(at 90% 12%, rgba(244, 162, 140, 0.16) 0px, transparent 40%),
+        radial-gradient(at 50% 94%, rgba(253, 236, 224, 0.85) 0px, transparent 55%);
+      color: #5C4438;
+      min-height: 100vh;
+    }
+
+    /* 溫潤圓滑的手帳標題與統一中英基線 */
+    .font-hand {
+      font-family: "Zen Maru Gothic", "ZCOOL XiaoWei", "Noto Serif TC", "Patrick Hand", sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    /* 軟萌手繪塗鴉風標題與隨性馬克筆底線/筆觸裝飾 */
+    .doodle-title {
+      font-family: "Zen Maru Gothic", "ZCOOL XiaoWei", "Noto Serif TC", "Patrick Hand", sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      transform: rotate(-1.2deg);
+      display: inline-block;
+      position: relative;
+    }
+
+    .doodle-underline {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 4px;
+      z-index: 1;
+    }
+
+    .doodle-underline::after {
+      content: "";
+      position: absolute;
+      left: -3%;
+      right: -3%;
+      bottom: 0px;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(244, 162, 140, 0.42);
+      transform: rotate(-1.2deg);
+      z-index: -1;
+    }
+
+    .doodle-sparkle {
+      font-family: "Indie Flower", "Gloria Hallelujah", "Patrick Hand", cursive;
+      display: inline-block;
+      animation: doodleWiggle 3.2s ease-in-out infinite;
+    }
+
+    @keyframes doodleWiggle {
+      0%, 100% { transform: rotate(-5deg) scale(1); }
+      50% { transform: rotate(7deg) scale(1.08); }
+    }
+
+    .healing-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(244, 162, 140, 0.22);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px -10px rgba(140, 109, 94, 0.14);
+    }
+
+    /* 活潑可愛的微動效按鈕 */
+    .btn-bouncy {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, background-color 0.2s ease;
+    }
+    .btn-bouncy:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+    .btn-bouncy:active {
+      transform: scale(0.96);
+    }
+
+    /* 月曆格子交互與照片縮略背景 */
+    .calendar-cell {
+      aspect-ratio: 1 / 1.05;
+      border-radius: 18px;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    @media (min-width: 640px) {
+      .calendar-cell {
+        aspect-ratio: 1 / 0.92;
+        border-radius: 20px;
+      }
+    }
+    .calendar-cell:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px -8px rgba(229, 139, 115, 0.28);
+    }
+
+    /* 今天格子高亮光圈 */
+    .today-ring {
+      box-shadow: 0 0 0 2.5px #E58B73, 0 8px 20px -6px rgba(229, 139, 115, 0.35);
+    }
+
+    /* 拍立得相框質感 */
+    .polaroid-frame {
+      background: #FFFFFF;
+      padding: 10px 10px 16px 10px;
+      border-radius: 18px;
+      border: 1px solid rgba(244, 162, 140, 0.28);
+      box-shadow: 0 12px 28px -10px rgba(92, 68, 56, 0.16);
+    }
+
+    .heartbeat-float {
+      animation: floatBeat 2.8s ease-in-out infinite;
+    }
+    @keyframes floatBeat {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.08) rotate(3deg); }
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-peachSoft selection:text-cocoa">
+  <!-- 頂部輕提示 Toast 容器 -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- 主容器 -->
+  <div class="max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-4 pb-28">
+    <!-- 頂部同步狀態與房間欄 -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 bg-apricotBg/90 border border-peach/30 rounded-2xl px-4 py-2 shadow-softInner">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span id="sync-status-dot" class="inline-block w-2.5 h-2.5 rounded-full bg-honey animate-pulse"></span>
+        <span id="sync-status-text" class="text-xs font-medium text-cocoa">正在連接同步空間...</span>
+        <span class="text-[11px] text-cocoaMuted bg-white px-2.5 py-0.5 rounded-full border border-peach/30">
+          情侶暗號：<strong id="current-room-display" class="text-peachDeep font-num font-bold">VI-SWEET-2026</strong>
+        </span>
+      </div>
+
+      <button
+        id="open-room-modal-btn"
+        type="button"
+        class="btn-bouncy text-xs px-3 py-1.5 rounded-xl bg-white hover:bg-peachSoft text-cocoa border border-peach/40 font-semibold cursor-pointer flex items-center gap-1"
+      >
+        <span>🔗</span>
+        <span>同步配置</span>
+      </button>
+    </div>
+
+    <!-- 頂部情侶橫幅：頭像、戀愛天數、今日狀態簽名 -->
+    <header class="healing-card p-5 sm:p-6 mb-5 relative overflow-hidden">
+      <div class="pointer-events-none select-none absolute -top-4 right-4 text-6xl sm:text-7xl opacity-10 font-hand text-peachDeep">
+        v &amp; i
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <!-- 左側：雙人頭像與實時今日狀態 -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+          <div class="flex items-center justify-center sm:justify-start shrink-0">
+            <!-- v 頭像 -->
+            <button
+              id="edit-v-btn"
+              type="button"
+              title="點擊編輯 v 的頭像與今日狀態"
+              class="btn-bouncy group relative w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full bg-peachSoft border-2 border-peach shadow-healing flex items-center justify-center overflow-hidden cursor-pointer"
+            >
+              <span id="avatar-v-content" class="text-3xl sm:text-4xl select-none">🌷</span>
+              <span class="absolute bottom-0 inset-x-0 bg-cocoa/70 text-white text-[10px] py-0.5 opacity-0 group-hover:opacity-100 transition">編輯 v</span>
+            </button>
+
+            <div class="mx-2.5 flex flex-col items-center">
+              <span class="heartbeat-float text-xl sm:text-2xl select-none">🧡</span>
+              <span class="font-hand text-xl text-peachDeep leading-none mt-0.5">&amp;</span>
+            </div>
+
+            <!-- i 頭像 -->
+            <button
+              id="edit-i-btn"
+              type="button"
+              title="點擊編輯 i 的頭像與今日狀態"
+              class="btn-bouncy group relative w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full bg-lemonSoft border-2 border-honey/70 shadow-healing flex items-center justify-center overflow-hidden cursor-pointer"
+            >
+              <span id="avatar-i-content" class="text-3xl sm:text-4xl select-none">🧸</span>
+              <span class="absolute bottom-0 inset-x-0 bg-cocoa/70 text-white text-[10px] py-0.5 opacity-0 group-hover:opacity-100 transition">編輯 i</span>
+            </button>
+          </div>
+
+          <!-- 標題與今日狀態 -->
+          <div class="space-y-2 text-center sm:text-left flex-1 min-w-0">
+            <div class="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
+              <h1 class="font-hand font-bold text-xl sm:text-2xl md:text-[26px] text-cocoa tracking-wide leading-snug">
+                <span class="text-peachDeep">v</span> 與 <span class="text-honey">i</span> 的戀愛月曆手帳
+              </h1>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-peachSoft text-peachDeep font-semibold">
+                治癒日常 · 實時同步
+              </span>
+            </div>
+
+            <!-- 雙人今日狀態膠囊 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button
+                type="button"
+                id="quick-status-v-btn"
+                title="點擊修改 v 的今日狀態"
+                class="btn-bouncy text-left flex items-center gap-1.5 bg-apricotBg hover:bg-peachSoft/70 border border-peach/30 px-3 py-1.5 rounded-2xl text-xs sm:text-sm cursor-pointer"
+              >
+                <span class="font-bold text-peachDeep shrink-0">v 今日狀態：</span>
+                <span id="status-v-text" class="text-cocoa truncate flex-1">今天也在認真生活，想和 i 一起吃晚飯～</span>
+                <span class="text-[11px] text-cocoaMuted shrink-0">✎</span>
+              </button>
+
+              <button
+                type="button"
+                id="quick-status-i-btn"
+                title="點擊修改 i 的今日狀態"
+                class="btn-bouncy text-left flex items-center gap-1.5 bg-apricotBg hover:bg-lemonSoft border border-honey/35 px-3 py-1.5 rounded-2xl text-xs sm:text-sm cursor-pointer"
+              >
+                <span class="font-bold text-honey shrink-0">i 今日狀態：</span>
+                <span id="status-i-text" class="text-cocoa truncate flex-1">收到信號，下班立刻奔赴約會！</span>
+                <span class="text-[11px] text-cocoaMuted shrink-0">✎</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側：在一起天數計數器 + 下一紀念日 -->
+        <div class="flex items-center justify-between sm:justify-end gap-4 bg-apricotBg px-4 py-3 rounded-2xl border border-peach/30 shrink-0">
+          <div>
+            <div class="text-[11px] text-cocoaMuted flex items-center gap-1.5">
+              <span>在一起第</span>
+              <button
+                id="edit-start-date-btn"
+                type="button"
+                class="text-peachDeep underline hover:text-cocoa cursor-pointer"
+              >
+                改日期
+              </button>
+            </div>
+            <div class="flex items-baseline gap-1">
+              <span id="days-together-count" class="font-num text-2xl sm:text-3xl font-extrabold text-peachDeep">0</span>
+              <span class="text-xs font-semibold text-cocoa">天</span>
+            </div>
+            <div id="start-date-label" class="font-num text-[11px] text-cocoaMuted">--</div>
+          </div>
+
+          <div class="h-10 w-px bg-peach/35"></div>
+
+          <div class="text-right">
+            <div class="text-[11px] text-cocoaMuted">下一紀念日</div>
+            <div id="next-milestone-countdown" class="font-num text-sm sm:text-base font-extrabold text-honey mt-0.5">-- 天後</div>
+            <div id="next-milestone-name" class="text-[11px] text-cocoaMuted max-w-[115px] truncate">加載中</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 獨立主導航：月曆首頁 / 願望清單 / 時光悄悄話 / 紀念日管理 -->
+    <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-5" aria-label="主導航">
+      <button
+        type="button"
+        data-view="calendar"
+        class="nav-view-btn btn-bouncy shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold cursor-pointer flex items-center gap-1.5 bg-peachDeep text-white shadow-healing"
+      >
+        <span>🗓️</span>
+        <span>戀愛月曆</span>
+      </button>
+
+      <button
+        type="button"
+        data-view="wishlist"
+        class="nav-view-btn btn-bouncy shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold cursor-pointer flex items-center gap-1.5 bg-white text-cocoa hover:bg-peachSoft border border-peach/35"
+      >
+        <span>✨</span>
+        <span>願望清單</span>
+        <span id="badge-wishlist" class="font-num text-xs px-1.5 py-0.2 rounded-full bg-apricotBg text-cocoaMuted">0</span>
+      </button>
+
+      <button
+        type="button"
+        data-view="whispers"
+        class="nav-view-btn btn-bouncy shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold cursor-pointer flex items-center gap-1.5 bg-white text-cocoa hover:bg-peachSoft border border-peach/35"
+      >
+        <span>⏳</span>
+        <span>時光悄悄話</span>
+        <span id="badge-whispers" class="font-num text-xs px-1.5 py-0.2 rounded-full bg-apricotBg text-cocoaMuted">0</span>
+      </button>
+
+      <button
+        type="button"
+        data-view="milestones"
+        class="nav-view-btn btn-bouncy shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold cursor-pointer flex items-center gap-1.5 bg-white text-cocoa hover:bg-peachSoft border border-peach/35"
+      >
+        <span>🚩</span>
+        <span>紀念日設置</span>
+        <span id="badge-milestones" class="font-num text-xs px-1.5 py-0.2 rounded-full bg-apricotBg text-cocoaMuted">0</span>
+      </button>
+    </nav>
+
+    <!-- ==================== 視圖 1：戀愛月曆首頁（核心主頁） ==================== -->
+    <main id="view-calendar" class="app-view space-y-4">
+      <div class="healing-card p-4 sm:p-6">
+        <!-- 月份切換工具欄 + 回到今天按鈕 -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-2">
+            <button
+              id="prev-month-btn"
+              type="button"
+              aria-label="上個月"
+              class="btn-bouncy w-9 h-9 rounded-xl bg-apricotBg hover:bg-peachSoft text-cocoa font-bold flex items-center justify-center border border-peach/30 cursor-pointer"
+            >
+              ‹
+            </button>
+
+            <h2 id="calendar-month-title" class="font-num text-lg sm:text-xl font-extrabold text-cocoa px-2 min-w-[130px] text-center">
+              2026年 12月
+            </h2>
+
+            <button
+              id="next-month-btn"
+              type="button"
+              aria-label="下個月"
+              class="btn-bouncy w-9 h-9 rounded-xl bg-apricotBg hover:bg-peachSoft text-cocoa font-bold flex items-center justify-center border border-peach/30 cursor-pointer"
+            >
+              ›
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="back-to-today-btn"
+              type="button"
+              class="btn-bouncy px-3.5 py-1.5 rounded-xl bg-peachSoft hover:bg-peach/40 text-peachDeep text-xs sm:text-sm font-bold border border-peach/40 cursor-pointer"
+            >
+              回到今天
+            </button>
+            <button
+              id="quick-write-today-btn"
+              type="button"
+              class="btn-bouncy px-3.5 py-1.5 rounded-xl bg-peachDeep hover:bg-cocoa text-white text-xs sm:text-sm font-bold shadow-healing cursor-pointer"
+            >
+              ＋ 記今天
+            </button>
+          </div>
+        </div>
+
+        <!-- 月曆三標記圖例 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-cocoaMuted bg-apricotBg/80 px-3.5 py-2 rounded-2xl mb-4 border border-peach/20">
+          <div class="flex items-center gap-4 flex-wrap">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="inline-block w-2 h-2 rounded-full bg-peachDeep"></span>
+              <span>小圓點 = 當天有日常（最多3點，更多顯示 +）</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span>❤️</span>
+              <span>愛心 = 紀念日 / 重要節點</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="inline-block w-3.5 h-3.5 rounded bg-peach/40 border border-peach"></span>
+              <span>照片底圖 = 當天有回憶照片</span>
+            </span>
+          </div>
+          <span class="text-peachDeep font-semibold">點擊任意日期查看當天詳情 ›</span>
+        </div>
+
+        <!-- 星期表頭 -->
+        <div class="grid grid-cols-7 gap-1.5 sm:gap-2.5 text-center text-xs font-bold text-cocoaMuted mb-2">
+          <div class="text-peachDeep">日</div>
+          <div>一</div>
+          <div>二</div>
+          <div>三</div>
+          <div>四</div>
+          <div>五</div>
+          <div class="text-peachDeep">六</div>
+        </div>
+
+        <!-- 7列月曆格子容器 -->
+        <div id="calendar-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2.5">
+          <!-- 由 JS 動態渲染 -->
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== 視圖 2：點進日期後的當天詳情頁 ==================== -->
+    <section id="view-day-detail" class="app-view hidden space-y-4">
+      <div class="healing-card p-4 sm:p-6">
+        <!-- 頂部返回與日期標題 -->
+        <div class="flex items-center justify-between gap-3 pb-4 border-b border-peach/25">
+          <button
+            id="back-to-calendar-btn"
+            type="button"
+            class="btn-bouncy px-3.5 py-2 rounded-xl bg-apricotBg hover:bg-peachSoft text-cocoa text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer border border-peach/30"
+          >
+            <span>‹</span>
+            <span>返回月曆</span>
+          </button>
+
+          <div class="text-center">
+            <h2 id="detail-date-title" class="font-num text-base sm:text-xl font-extrabold text-cocoa">
+              2026年12月2日 星期三
+            </h2>
+            <p id="detail-date-subtitle" class="text-xs text-cocoaMuted mt-0.5">共 0 條溫暖記錄 · 按時間正序排列</p>
+          </div>
+
+          <div class="flex items-center gap-1">
+            <button
+              id="detail-prev-day-btn"
+              type="button"
+              title="前一天"
+              class="btn-bouncy w-8 h-8 rounded-xl bg-apricotBg hover:bg-peachSoft text-cocoa font-bold cursor-pointer"
+            >
+              ‹
+            </button>
+            <button
+              id="detail-next-day-btn"
+              type="button"
+              title="後一天"
+              class="btn-bouncy w-8 h-8 rounded-xl bg-apricotBg hover:bg-peachSoft text-cocoa font-bold cursor-pointer"
+            >
+              ›
+            </button>
+          </div>
+        </div>
+
+        <!-- 當天若為紀念日，展示柔和紀念日橫幅 -->
+        <div id="detail-milestone-banner" class="hidden mt-4 bg-gradient-to-r from-peachSoft via-lemonSoft to-peachSoft border border-peach/40 rounded-2xl px-4 py-3 flex items-center gap-3">
+          <span class="text-2xl">❤️</span>
+          <div>
+            <div id="detail-milestone-title" class="text-sm font-bold text-peachDeep">重要紀念日</div>
+            <div id="detail-milestone-note" class="text-xs text-cocoaMuted">紀念日說明</div>
+          </div>
+        </div>
+
+        <!-- 當天動態列表 -->
+        <div id="day-entries-list" class="mt-5 space-y-4">
+          <!-- 由 JS 動態渲染 -->
+        </div>
+      </div>
+
+      <!-- 底部固定按鈕：「＋ 補記這一天」 -->
+      <div class="fixed bottom-5 inset-x-0 z-30 flex justify-center px-4 pointer-events-none">
+        <button
+          id="backfill-day-btn"
+          type="button"
+          class="btn-bouncy pointer-events-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-peachDeep to-honey text-white font-bold text-sm sm:text-base shadow-healingHover flex items-center gap-2 cursor-pointer border-2 border-white"
+        >
+          <span>＋</span>
+          <span id="backfill-day-btn-text">補記這一天</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 視圖 3：願望清單 ==================== -->
+    <section id="view-wishlist" class="app-view hidden space-y-5">
+      <div class="healing-card p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-hand font-bold text-xl sm:text-2xl text-cocoa flex items-center gap-2 tracking-wide">
+              <span>✨</span>
+              <span>v &amp; i 的戀愛願望清單</span>
+            </h2>
+            <p id="wishlist-progress-text" class="text-xs sm:text-sm text-cocoaMuted mt-0.5">
+              已實現 0 / 0 個心願，每一個完成的願望都會留下一張拍立得紀念照～
+            </p>
+          </div>
+
+          <button
+            id="open-add-wish-modal-btn"
+            type="button"
+            class="btn-bouncy px-4 py-2.5 rounded-2xl bg-peachDeep hover:bg-cocoa text-white text-sm font-bold shadow-healing cursor-pointer shrink-0"
+          >
+            ＋ 許下新願望
+          </button>
+        </div>
+
+        <!-- 進度條 -->
+        <div class="w-full bg-apricotBg rounded-full h-3 overflow-hidden border border-peach/30">
+          <div id="wishlist-progress-bar" class="bg-gradient-to-r from-peachDeep to-honey h-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 已實現的心願（拍立得紀念卡片區） -->
+      <div class="space-y-3">
+        <h3 class="text-sm font-bold text-cocoa flex items-center gap-2 px-1">
+          <span>📸</span>
+          <span>已實現的願望紀念冊</span>
+        </h3>
+        <div id="wishlist-completed-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- 由 JS 渲染 -->
+        </div>
+      </div>
+
+      <!-- 待實現的心願 -->
+      <div class="space-y-3 pt-2">
+        <h3 class="text-sm font-bold text-cocoa flex items-center gap-2 px-1">
+          <span>🌱</span>
+          <span>正在期待實現的願望</span>
+        </h3>
+        <div id="wishlist-pending-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <!-- 由 JS 渲染 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 視圖 4：時光悄悄話 ==================== -->
+    <section id="view-whispers" class="app-view hidden space-y-5">
+      <div class="healing-card p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-hand font-bold text-xl sm:text-2xl text-cocoa flex items-center gap-2 tracking-wide">
+              <span>⏳</span>
+              <span>時光悄悄話 · 定時解鎖樹洞</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-cocoaMuted mt-1">
+              寫一封給「一週年那天」、「下次見面」或某個未來時刻的信。未到解鎖時間前信件會被溫柔封印，到點自動開啟！
+            </p>
+          </div>
+
+          <button
+            id="open-whisper-modal-btn"
+            type="button"
+            class="btn-bouncy px-4 py-2.5 rounded-2xl bg-gradient-to-r from-peachDeep to-honey text-white text-sm font-bold shadow-healing cursor-pointer shrink-0"
+          >
+            💌 寫一封時光信
+          </button>
+        </div>
+      </div>
+
+      <div id="whispers-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- 由 JS 動態渲染 -->
+      </div>
+    </section>
+
+    <!-- ==================== 視圖 5：紀念日設置 ==================== -->
+    <section id="view-milestones" class="app-view hidden space-y-5">
+      <div class="healing-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-hand font-bold text-xl sm:text-2xl text-cocoa flex items-center gap-2 tracking-wide">
+            <span>🚩</span>
+            <span>紀念日與重要節點</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-cocoaMuted mt-0.5">
+            設置在這裡的紀念日，會在首頁月曆對應格子右上角點亮一顆小愛心 ❤️。
+          </p>
+        </div>
+        <button
+          id="open-milestone-modal-btn"
+          type="button"
+          class="btn-bouncy px-4 py-2.5 rounded-2xl bg-peachDeep hover:bg-cocoa text-white text-sm font-bold shadow-healing cursor-pointer shrink-0"
+        >
+          ＋ 添加紀念日
+        </button>
+      </div>
+
+      <div id="milestones-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- 由 JS 動態渲染 -->
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== 彈窗 1：寫日常 / 補記這一天 Modal ==================== -->
+  <div id="diary-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-cocoa/45 backdrop-blur-sm p-3.5 overflow-y-auto">
+    <div class="healing-card w-full max-w-lg p-5 sm:p-6 my-auto">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-peach/25">
+        <h3 id="diary-modal-title" class="doodle-title text-2xl text-cocoa flex items-center gap-2">
+          <span>✍️</span>
+          <span>記錄這一天的日常</span>
+        </h3>
+        <button type="button" data-close-modal="diary-modal" class="text-cocoaMuted hover:text-cocoa text-xl px-2 cursor-pointer">✕</button>
+      </div>
+
+      <form id="diary-form" class="space-y-4">
+        <!-- 發布者 -->
+        <div>
+          <label class="block text-xs font-bold text-cocoaMuted mb-1.5">誰在記錄</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              data-select-author="v"
+              class="diary-author-opt btn-bouncy py-2 px-3 rounded-2xl text-sm font-bold bg-peachDeep text-white border border-peachDeep cursor-pointer"
+            >
+              🌷 v（我）
+            </button>
+            <button
+              type="button"
+              data-select-author="i"
+              class="diary-author-opt btn-bouncy py-2 px-3 rounded-2xl text-sm font-bold bg-apricotBg text-cocoa border border-peach/35 cursor-pointer"
+            >
+              🧸 i（他）
+            </button>
+          </div>
+          <input type="hidden" id="diary-author-input" value="v" />
+        </div>
+
+        <!-- 日期 + 時間點 -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="diary-date-input" class="block text-xs font-bold text-cocoaMuted mb-1">日期（歸入月曆格子）</label>
+            <input
+              id="diary-date-input"
+              type="date"
+              required
+              class="font-num w-full bg-apricotBg border border-peach/35 rounded-xl px-3 py-2 text-sm text-cocoa focus:outline-none focus:ring-2 focus:ring-peachDeep/40"
+            />
+          </div>
+          <div>
+            <label for="diary-time-input" class="block text-xs font-bold text-cocoaMuted mb-1">時刻（詳情頁正序排列）</label>
+            <input
+              id="diary-time-input"
+              type="time"
+              required
+              class="font-num w-full bg-apricotBg border border-peach/35 rounded-xl px-3 py-2 text-sm text-cocoa focus:outline-none focus:ring-2 focus:ring-peachDeep/40"
+            />
+          </div>
+        </div>
+
+        <!-- 心情與彩色小膠囊標籤 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="diary-mood-select" class="block text-xs font-bold text-cocoaMuted mb-1">心情小表情</label>
+            <select
+              id="diary-mood-select"
+              class="w-full bg-apricotBg border border-peach/35 rounded-xl px-3 py-2 text-sm text-cocoa focus:outline-none focus:ring-2 focus:ring-peachDeep/40 cursor-pointer"
+            >
+              <option value="🥰 甜滋滋">🥰 甜滋滋</option>
+              <option value="☀️ 元氣滿滿">☀️ 元氣滿滿</option>
+              <option value="🫶 很想你">🫶 很想你</option>
+              <option value="🫧 愜意治癒">🫧 愜意治癒</option>
+              <option value="😂 笑到打鳴">😂 笑到打鳴</option>
+              <option value="🌙 溫柔晚安">🌙 溫柔晚安</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="diary-tag-select" class="block text-xs font-bold text-cocoaMuted mb-1">彩色話題膠囊</label>
+            <select
+              id="diary-tag-select"
+              class="w-full bg-apricotBg border border-peach/35 rounded-xl px-3 py-2 text-sm text-cocoa focus:outline-none focus:ring-2 focus:ring-peachDeep/40 cursor-pointer"
+            >
+              <option value="#晚飯日常">#晚飯日常</option>
+              <option value="#心動瞬間">#心動瞬間</option>
+              <option value="#週末約會">#週末約會</option>
+              <option value="#小確幸">#小確幸</option>
+              <option value="#一起旅行">#一起旅行</option>
+              <option value="#想你啦">#想你啦</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 正文 -->
+        <div>
+          <label for="diary-content-input" class="block text-xs font-bold text-cocoaMuted mb-1">日常文字</label>
+          <textarea
+            id="diary-content-input"
+            rows="3"
+            required
+            placeholder="記下今天的小美好、一起吃的美食或想對對方說的話..."
+            class="w-full bg-apricotBg border border-peach/35 rounded-2xl p-3 text-sm text-cocoa placeholder:text-cocoaMuted/70 focus:outline-none focus:ring-2 focus:ring-peachDeep/40"
+          ></textarea>
+        </div>
+
+        <!-- 照片上傳 -->
+        <div class="bg-apricotBg/80 border border-peach/30 rounded-2xl p-3 space-y-2.5">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="text-xs font-bold text-cocoa">📷 添加照片（會作為月曆當天的回憶底圖）</span>
+            <div class="flex items-center gap-1.5">
+              <label class="btn-bouncy text-xs px-3 py-1 rounded-xl bg-white hover:bg-peachSoft border border-peach/40 cursor-pointer text-cocoa font-bold">
+                上傳照片
+                <input id="diary-file-input" type="file" accept="image/*" class="hidden" />
+              </label>
+              <button
+                id="clear-diary-photo-btn"
+                type="button"
+                class="text-xs px-2.5 py-1 rounded-xl bg-white text-cocoaMuted border border-peach/30 cursor-pointer"
+              >
+                清除
+              </button>
+            </div>
+          </div>
+
+          <input
+            id="diary-photo-url-input"
+            type="url"
+            placeholder="或粘貼圖片鏈接 (https://...)"
+            class="w-full bg-white border border-peach/30 rounded-xl px-3 py-1.5 text-xs text-cocoa focus:outline-none"
+          />
+
+          <div id="diary-photo-preview-box" class="hidden">
+            <img id="diary-photo-preview-img" src="" alt="照片預覽" class="w-full max-h-40 object-cover rounded-xl border border-peach/40" />
+          </div>
+        </div>
+
+        <!-- 一鍵同步到首頁簽名勾選框 -->
+        <label class="flex items-center gap-2.5 bg-peachSoft/65 border border-peach/35 px-3.5 py-2.5 rounded-2xl cursor-pointer select-none">
+          <input id="sync-today-status-checkbox" type="checkbox" checked class="w-4 h-4 rounded accent-peachDeep cursor-pointer" />
+          <span class="text-xs sm:text-sm font-semibold text-cocoa">
+            設為今日狀態（發布後自動同步更新首頁簽名）
+          </span>
+        </label>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" data-close-modal="diary-modal" class="px-4 py-2 rounded-xl bg-apricotBg text-cocoa text-sm font-semibold cursor-pointer">
+            取消
+          </button>
+          <button type="submit" class="btn-bouncy px-6 py-2.5 rounded-xl bg-peachDeep hover:bg-cocoa text-white text-sm font-bold shadow-healing cursor-pointer">
+            保存並點亮月曆 ✨
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 2：許下新願望 Modal ==================== -->
+  <div id="add-wish-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-cocoa/45 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="healing-card w-full max-w-md p-5 sm:p-6 my-auto">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-peach/25">
+        <h3 class="doodle-title text-2xl text-cocoa">✨ 寫下戀愛新願望</h3>
+        <button type="button" data-close-modal="add-wish-modal" class="text-cocoaMuted hover:text-cocoa text-xl px-2 cursor-pointer">✕</button>
+      </div>
+
+      <form id="add-wish-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-cocoaMuted mb-1.5">誰提出的願望</label>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="flex items-center justify-center gap-1 bg-apricotBg px-2.5 py-2 rounded-xl text-xs font-bold cursor-pointer border border-peach/30">
+              <input type="radio" name="wishProposer" value="v 提出的" checked class="accent-peachDeep" />
+              <span>🌷 v 提出的</span>
+            </label>
+            <label class="flex items-center justify-center gap-1 bg-apricotBg px-2.5 py-2 rounded-xl text-xs font-bold cursor-pointer border border-peach/30">
+              <input type="radio" name="wishProposer" value="i 提出的" class="accent-honey" />
+              <span>🧸 i 提出的</span>
+            </label>
+            <label class="flex items-center justify-center gap-1 bg-apricotBg px-2.5 py-2 rounded-xl text-xs font-bold cursor-pointer border border-peach/30">
+              <input type="radio" name="wishProposer" value="一起想的" class="accent-peachDeep" />
+              <span>🧡 一起想的</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label for="wish-title-input" class="block text-xs font-bold text-cocoaMuted mb-1">願望內容</label>
+          <input
+            id="wish-title-input"
+            type="text"
+            required
+            placeholder="例如：一起去海邊看橘子海日落並拍拍立得"
+            class="w-full bg-apricotBg border border-peach/35 rounded-xl px-3.5 py-2.5 text-sm text-cocoa focus:outline-none focus:ring-2 focus:ring-peachDeep/40"
+          />
+        </div>
+
+        <div>
+          <label for="wish-note-input" class="block text-xs font-bold text-cocoaMuted mb-1">心動小備註（選填）</label>
+          <input
+            id="wish-note-input"
+            type="text"
+            placeholder="寫下想怎麼實現這個願望的小計劃..."
+            class="w-full bg-apricotBg border border-peach/35 rounded-xl px-3.5 py-2 text-sm text-cocoa focus:outline-none focus:ring-2 focus:ring-peachDeep/40"
+          />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="add-wish-modal" class="px-4 py-2 rounded-xl bg-apricotBg text-cocoa text-sm font-semibold cursor-pointer">取消</button>
+          <button type="submit" class="btn-bouncy px-5 py-2 rounded-xl bg-peachDeep text-white text-sm font-bold cursor-pointer">加入願望清單</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 3：打卡實現願望 Modal ==================== -->
+  <div id="complete-wish-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-cocoa/45 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="healing-card w-full max-w-md p-5 sm:p-6 my-auto">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-peach/25">
+        <h3 class="doodle-title text-2xl text-cocoa">📸 紀念願望實現啦！</h3>
+        <button type="button" data-close-modal="complete-wish-modal" class="text-cocoaMuted hover:text-cocoa text-xl px-2 cursor-pointer">✕</button>
+      </div>
+
+      <form id="complete-wish-form" class="space-y-4">
+        <input type="hidden" id="complete-wish-id-input" />
+        <div id="complete-wish-title-preview" class="bg-peachSoft/60 px-3.5 py-2.5 rounded-2xl text-sm font-bold text-cocoa">
+          願望標題
+        </div>
+
+        <div>
+          <label for="complete-wish-date-input" class="block text-xs font-bold text-cocoaMuted mb-1">實現日期</label>
+          <input
+            id="complete-wish-date-input"
+            type="date"
+            required
+            class="font-num w-full bg-apricotBg border border-peach/35 rounded-xl px-3.5 py-2 text-sm text-cocoa focus:outline-none focus:ring-2 focus:ring-peachDeep/40"
+          />
+        </div>
+
+        <div class="bg-apricotBg/80 border border-peach/30 rounded-2xl p-3 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-cocoa">上傳一張完成照（做成拍立得紀念卡）</span>
+            <label class="btn-bouncy text-xs px-3 py-1 rounded-xl bg-white hover:bg-peachSoft border border-peach/40 cursor-pointer text-cocoa font-bold">
+              選擇照片
+              <input id="complete-wish-file-input" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+          <input
+            id="complete-wish-url-input"
+            type="url"
+            placeholder="或粘貼完成照鏈接 (https://...)"
+            class="w-full bg-white border border-peach/30 rounded-xl px-3 py-1.5 text-xs text-cocoa focus:outline-none"
+          />
+          <div id="complete-wish-preview-box" class="hidden">
+            <img id="complete-wish-preview-img" src="" alt="完成照預覽" class="w-full max-h-44 object-cover rounded-xl border border-peach/40" />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="complete-wish-modal" class="px-4 py-2 rounded-xl bg-apricotBg text-cocoa text-sm font-semibold cursor-pointer">取消</button>
+          <button type="submit" class="btn-bouncy px-5 py-2 rounded-xl bg-gradient-to-r from-peachDeep to-honey text-white text-sm font-bold cursor-pointer">
+            定格紀念瞬間 ✨
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 4：寫一封定時解鎖時光悄悄話 Modal ==================== -->
+  <div id="whisper-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-cocoa/45 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="healing-card w-full max-w-md p-5 sm:p-6 my-auto">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-peach/25">
+        <h3 class="doodle-title text-2xl text-cocoa">⏳ 封存一封定時悄悄話</h3>
+        <button type="button" data-close-modal="whisper-modal" class="text-cocoaMuted hover:text-cocoa text-xl px-2 cursor-pointer">✕</button>
+      </div>
+
+      <form id="whisper-form" class="space-y-4">
+        <div class="grid grid-cols-2 gap-2.5">
+          <label class="flex items-center justify-center gap-1.5 bg-apricotBg px-3 py-2 rounded-xl text-xs font-bold cursor-pointer border border-peach/30">
+            <input type="radio" name="whisperAuthor" value="v" checked class="accent-peachDeep" />
+            <span>🌷 寫信人：v</span>
+          </label>
+          <label class="flex items-center justify-center gap-1.5 bg-apricotBg px-3 py-2 rounded-xl text-xs font-bold cursor-pointer border border-peach/30">
+            <input type="radio" name="whisperAuthor" value="i" class="accent-honey" />
+            <span>🧸 寫信人：i</span>
+          </label>
+        </div>
+
+        <div>
+          <label for="whisper-title-input" class="block text-xs font-bold text-cocoaMuted mb-1">信封標題 / 提示語（未解鎖時可見）</label>
+          <input
+            id="whisper-title-input"
+            type="text"
+            required
+            placeholder="例如：寫給一週年紀念日那天的你 💌"
+            class="w-full bg-apricotBg border border-peach/35 rounded-xl px-3.5 py-2 text-sm text-cocoa focus:outline-none focus:ring-2 focus:ring-peachDeep/40"
+          />
+        </div>
+
+        <div>
+          <label for="whisper-unlock-input" class="block text-xs font-bold text-cocoaMuted mb-1">定時解鎖時間（到點才顯示正文）</label>
+          <input
+            id="whisper-unlock-input"
+            type="datetime-local"
+            required
+            class="font-num w-full bg-apricotBg border border-peach/35 rounded-xl px-3.5 py-2 text-sm text-cocoa focus:outline-none focus:ring-2 focus:ring-peachDeep/40"
+          />
+          <div class="flex flex-wrap gap-1.5 mt-1.5">
+            <button type="button" data-quick-unlock="1h" class="quick-unlock-btn text-[11px] px-2.5 py-0.5 rounded-full bg-peachSoft text-peachDeep font-semibold cursor-pointer">1小時後</button>
+            <button type="button" data-quick-unlock="tomorrow" class="quick-unlock-btn text-[11px] px-2.5 py-0.5 rounded-full bg-peachSoft text-peachDeep font-semibold cursor-pointer">明天此時</button>
+            <button type="button" data-quick-unlock="30d" class="quick-unlock-btn text-[11px] px-2.5 py-0.5 rounded-full bg-peachSoft text-peachDeep font-semibold cursor-pointer">30天後</button>
+            <button type="button" data-quick-unlock="now" class="quick-unlock-btn text-[11px] px-2.5 py-0.5 rounded-full bg-apricotBg text-cocoaMuted font-semibold cursor-pointer">立即解鎖</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="whisper-body-input" class="block text-xs font-bold text-cocoaMuted mb-1">信件正文（解鎖前嚴格保密）</label>
+          <textarea
+            id="whisper-body-input"
+            rows="4"
+            required
+            placeholder="寫下想在未來那一刻才讓 TA 看到的心裡話..."
+            class="w-full bg-apricotBg border border-peach/35 rounded-2xl p-3.5 text-sm text-cocoa focus:outline-none focus:ring-2 focus:ring-peachDeep/40"
+          ></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" data-close-modal="whisper-modal" class="px-4 py-2 rounded-xl bg-apricotBg text-cocoa text-sm font-semibold cursor-pointer">取消</button>
+          <button type="submit" class="btn-bouncy px-5 py-2.5 rounded-xl bg-gradient-to-r from-peachDeep to-honey text-white text-sm font-bold cursor-pointer">
+            封存並投遞 🕊️
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 5：編輯 v / i 頭像與今日狀態 Modal ==================== -->
+  <div id="profile-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-cocoa/45 backdrop-blur-sm p-4">
+    <div class="healing-card w-full max-w-md p-5 sm:p-6">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-peach/25">
+        <h3 id="profile-modal-title" class="doodle-title text-2xl text-cocoa">編輯個人頭像與今日狀態</h3>
+        <button type="button" data-close-modal="profile-modal" class="text-cocoaMuted hover:text-cocoa text-xl px-2 cursor-pointer">✕</button>
+      </div>
+      <form id="profile-form" class="space-y-4">
+        <input type="hidden" id="profile-target-person" value="v" />
+        <div>
+          <label class="block text-xs font-bold text-cocoaMuted mb-2">選擇專屬可愛徽章</label>
+          <div id="avatar-emoji-choices" class="grid grid-cols-6 gap-2"></div>
+        </div>
+        <div>
+          <label for="profile-status-input" class="block text-xs font-bold text-cocoaMuted mb-1">今日狀態簽名</label>
+          <input
+            id="profile-status-input"
+            type="text"
+            maxlength="60"
+            required
+            class="w-full bg-apricotBg border border-peach/35 rounded-xl px-3.5 py-2.5 text-sm text-cocoa focus:outline-none focus:ring-2 focus:ring-peachDeep/40"
+          />
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" data-close-modal="profile-modal" class="px-4 py-2 rounded-xl bg-apricotBg text-cocoa text-sm font-semibold cursor-pointer">取消</button>
+          <button type="submit" class="btn-bouncy px-5 py-2 rounded-xl bg-peachDeep text-white text-sm font-bold cursor-pointer">保存狀態</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 6：修改戀愛起始日 Modal ==================== -->
+  <div id="startdate-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-cocoa/45 backdrop-blur-sm p-4">
+    <div class="healing-card w-full max-w-sm p-5 sm:p-6">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-peach/25">
+        <h3 class="doodle-title text-2xl text-cocoa">設置戀愛起始日</h3>
+        <button type="button" data-close-modal="startdate-modal" class="text-cocoaMuted hover:text-cocoa text-xl px-2 cursor-pointer">✕</button>
+      </div>
+      <form id="startdate-form" class="space-y-4">
+        <input
+          id="relationship-start-input"
+          type="date"
+          required
+          class="font-num w-full bg-apricotBg border border-peach/35 rounded-xl px-3.5 py-2.5 text-sm text-cocoa focus:outline-none"
+        />
+        <div class="flex justify-end gap-2">
+          <button type="button" data-close-modal="startdate-modal" class="px-4 py-2 rounded-xl bg-apricotBg text-cocoa text-sm font-semibold cursor-pointer">取消</button>
+          <button type="submit" class="btn-bouncy px-5 py-2 rounded-xl bg-peachDeep text-white text-sm font-bold cursor-pointer">更新天數</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 7：添加紀念日 Modal ==================== -->
+  <div id="milestone-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-cocoa/45 backdrop-blur-sm p-4">
+    <div class="healing-card w-full max-w-md p-5 sm:p-6">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-peach/25">
+        <h3 class="doodle-title text-2xl text-cocoa">❤️ 添加紀念日</h3>
+        <button type="button" data-close-modal="milestone-modal" class="text-cocoaMuted hover:text-cocoa text-xl px-2 cursor-pointer">✕</button>
+      </div>
+      <form id="milestone-form" class="space-y-4">
+        <div>
+          <label for="milestone-title-input" class="block text-xs font-bold text-cocoaMuted mb-1">紀念日名稱</label>
+          <input
+            id="milestone-title-input"
+            type="text"
+            required
+            placeholder="例如：在一起一週年紀念日 / i 的生日"
+            class="w-full bg-apricotBg border border-peach/35 rounded-xl px-3.5 py-2 text-sm text-cocoa focus:outline-none"
+          />
+        </div>
+        <div>
+          <label for="milestone-date-input" class="block text-xs font-bold text-cocoaMuted mb-1">日期</label>
+          <input
+            id="milestone-date-input"
+            type="date"
+            required
+            class="font-num w-full bg-apricotBg border border-peach/35 rounded-xl px-3.5 py-2 text-sm text-cocoa focus:outline-none"
+          />
+        </div>
+        <div>
+          <label for="milestone-note-input" class="block text-xs font-bold text-cocoaMuted mb-1">紀念小寄語</label>
+          <input
+            id="milestone-note-input"
+            type="text"
+            placeholder="寫下想記住的話..."
+            class="w-full bg-apricotBg border border-peach/35 rounded-xl px-3.5 py-2 text-sm text-cocoa focus:outline-none"
+          />
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" data-close-modal="milestone-modal" class="px-4 py-2 rounded-xl bg-apricotBg text-cocoa text-sm font-semibold cursor-pointer">取消</button>
+          <button type="submit" class="btn-bouncy px-5 py-2 rounded-xl bg-peachDeep text-white text-sm font-bold cursor-pointer">保存紀念日</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 8：同步空間配置 Modal ==================== -->
+  <div id="room-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-cocoa/45 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="healing-card w-full max-w-lg p-5 sm:p-6 my-auto">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-peach/25">
+        <h3 class="doodle-title text-2xl text-cocoa">🔗 雙人實時同步空間配置</h3>
+        <button type="button" data-close-modal="room-modal" class="text-cocoaMuted hover:text-cocoa text-xl px-2 cursor-pointer">✕</button>
+      </div>
+      <div class="space-y-3 text-xs sm:text-sm text-cocoaMuted">
+        <p>v 和 i 在各自設備上使用相同的<strong>情侶暗號</strong>並接入 Firebase，即可實現月曆動態、願望完成照和定時悄悄話的實時同步。</p>
+        <form id="room-settings-form" class="space-y-3">
+          <div>
+            <label for="room-code-input" class="block text-xs font-bold text-cocoa mb-1">情侶暗號（Room ID）</label>
+            <input
+              id="room-code-input"
+              type="text"
+              required
+              pattern="[A-Za-z0-9_-]{3,40}"
+              class="font-num w-full bg-apricotBg border border-peach/40 rounded-xl px-3.5 py-2 text-sm text-cocoa font-bold"
+            />
+          </div>
+          <div>
+            <label for="firebase-config-json-input" class="block text-xs font-bold text-cocoa mb-1">Firebase 配置 JSON（若當前環境未自帶，可粘貼在此）</label>
+            <textarea
+              id="firebase-config-json-input"
+              rows="4"
+              placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'
+              class="w-full bg-apricotBg border border-peach/40 rounded-xl p-3 text-xs font-mono text-cocoa"
+            ></textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" data-close-modal="room-modal" class="px-4 py-2 rounded-xl bg-apricotBg text-cocoa text-sm font-semibold cursor-pointer">關閉</button>
+            <button type="submit" class="btn-bouncy px-5 py-2 rounded-xl bg-peachDeep text-white text-sm font-bold cursor-pointer">應用並連接</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 9：照片點擊放大 Lightbox Modal ==================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-cocoa/85 backdrop-blur-sm p-4">
+    <button
+      id="close-lightbox-btn"
+      type="button"
+      class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 hover:bg-white/35 text-white text-xl flex items-center justify-center cursor-pointer"
+    >
+      ✕
+    </button>
+    <div class="max-w-3xl w-full flex flex-col items-center gap-3">
+      <img id="lightbox-img" src="" alt="放大回憶照片" class="max-h-[80vh] w-auto max-w-full rounded-2xl shadow-2xl border-2 border-white/30 object-contain" />
+      <p id="lightbox-caption" class="text-xs sm:text-sm text-white/90 text-center bg-black/35 px-4 py-1.5 rounded-full"></p>
+    </div>
+  </div>
+
+  <!-- ==================== 核心邏輯與 Firebase 實時同步 ==================== -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import { getAuth, signInAnonymously, signInWithCustomToken } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      collection,
+      onSnapshot,
+      arrayUnion
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    // -------------------- 1. 常量與彩色膠囊樣式映射 --------------------
+    const DEFAULT_ROOM_CODE = 'VI-SWEET-2026';
+    const AVATAR_EMOJIS = ['🌷', '🧸', '🐱', '🍓', '🍑', '🌼', '🐶', '🦊', '🍯', '🎀', '🌙', '☕'];
+    const WEEKDAY_NAMES = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+
+    const TAG_STYLES = {
+      '#晚飯日常': 'bg-peachSoft text-peachDeep border-peach/40',
+      '#心動瞬間': 'bg-lavenderSoft text-purple-700 border-purple-200',
+      '#週末約會': 'bg-lemonSoft text-amber-700 border-amber-200',
+      '#小確幸': 'bg-mintSoft text-emerald-700 border-emerald-200',
+      '#一起旅行': 'bg-skySoft text-sky-700 border-sky-200',
+      '#想你啦': 'bg-rose-50 text-rose-600 border-rose-200'
+    };
+
+    // 優雅內嵌 SVG 溫馨回憶插畫
+    function createCozyIllustrationDataUrl(title, subtitle, bg1, bg2, emoji) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560">
+        <defs>
+          <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="${bg1}"/>
+            <stop offset="100%" stop-color="${bg2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="560" rx="36" fill="url(#g)"/>
+        <circle cx="670" cy="110" r="85" fill="#FFFFFF" fill-opacity="0.32"/>
+        <circle cx="130" cy="460" r="110" fill="#FFFFFF" fill-opacity="0.25"/>
+        <text x="400" y="245" font-size="96" text-anchor="middle">${emoji}</text>
+        <text x="400" y="345" font-size="34" font-family="sans-serif" font-weight="bold" fill="#5C4438" text-anchor="middle">${title}</text>
+        <text x="400" y="395" font-size="22" font-family="sans-serif" fill="#8C6D5E" text-anchor="middle">${subtitle}</text>
+      </svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    const SAMPLE_PHOTO_DINNER = createCozyIllustrationDataUrl(
+      '暖呼呼的壽喜燒晚餐',
+      'v & i · 窗外有晚風，鍋裡有熱氣',
+      '#FDECE6',
+      '#F9D5C5',
+      '🍲🥢🧡'
+    );
+    const SAMPLE_PHOTO_SUNSET = createCozyIllustrationDataUrl(
+      '橘子海日落散步',
+      '牽著手把黃昏走成詩',
+      '#FDF5DF',
+      '#FAD7B8',
+      '🌇🚶‍♀️🚶‍♂️✨'
+    );
+    const SAMPLE_PHOTO_PICNIC = createCozyIllustrationDataUrl(
+      '草地野餐與草莓蛋糕',
+      '願望清單第 1 項達成紀念照',
+      '#E7F4EC',
+      '#FDECE6',
+      '🍰🧺🌷'
+    );
+
+    // -------------------- 2. 日期格式化工具 --------------------
+    function toLocalDateStr(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseLocalDateStr(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatTimeHHMM(timestamp) {
+      const dt = new Date(timestamp);
+      const hh = String(dt.getHours()).padStart(2, '0');
+      const mm = String(dt.getMinutes()).padStart(2, '0');
+      return `${hh}:${mm}`;
+    }
+
+    function formatFullDateTime(timestamp) {
+      const dt = new Date(timestamp);
+      return `${toLocalDateStr(dt)} ${formatTimeHHMM(timestamp)}`;
+    }
+
+    function diffDaysFromToday(dateStr) {
+      if (!dateStr) return 0;
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const targetUtc = Date.UTC(y, m - 1, d);
+      const now = new Date();
+      const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.round((todayUtc - targetUtc) / (1000 * 60 * 60 * 24));
+    }
+
+    // -------------------- 3. 初始示例數據 --------------------
+    function getTodayStr() {
+      return toLocalDateStr(new Date());
+    }
+
+    function shiftDaysStr(offsetDays) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return toLocalDateStr(d);
+    }
+
+    function buildTimestamp(dateStr, timeStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const [hh, mm] = (timeStr || '12:00').split(':').map(Number);
+      return new Date(y, m - 1, d, hh, mm, 0).getTime();
+    }
+
+    function getDefaultProfile() {
+      return {
+        startDate: shiftDaysStr(-180),
+        v: {
+          avatar: '🌷',
+          status: '今天也在認真生活，想和 i 一起吃晚飯～'
+        },
+        i: {
+          avatar: '🧸',
+          status: '收到信號，下班立刻奔赴約會！'
+        }
+      };
+    }
+
+    function getDefaultDiaries() {
+      const today = getTodayStr();
+      const twoDaysAgo = shiftDaysStr(-2);
+      const fiveDaysAgo = shiftDaysStr(-5);
+
+      return [
+        {
+          id: 'sample-1',
+          date: today,
+          createdAt: buildTimestamp(today, '09:15'),
+          author: 'v',
+          mood: '☀️ 元氣滿滿',
+          content: '早上出門前收到 i 提前點好的熱拿鐵，杯套上還貼了「早安小可愛」的便利貼，一整天心情都被點亮啦！',
+          photo: null,
+          tag: '#小確幸',
+          likes: ['i'],
+          comments: [
+            { id: 'c1', author: 'i', text: '看到你開心我一整天都有幹勁～', time: '09:32' }
+          ]
+        },
+        {
+          id: 'sample-2',
+          date: today,
+          createdAt: buildTimestamp(today, '19:40'),
+          author: 'i',
+          mood: '🥰 甜滋滋',
+          content: '下班接上 v 去吃了念叨好久的壽喜燒，熱氣騰騰的鍋子旁邊是笑眼彎彎的你，拍一張留作紀念！',
+          photo: SAMPLE_PHOTO_DINNER,
+          tag: '#晚飯日常',
+          likes: ['v', 'i'],
+          comments: []
+        },
+        {
+          id: 'sample-3',
+          date: twoDaysAgo,
+          createdAt: buildTimestamp(twoDaysAgo, '17:50'),
+          author: 'v',
+          mood: '🫧 愜意治癒',
+          content: '傍晚一起去江邊看橘子海日落，晚風吹得剛剛好，牽著手慢慢走回家。',
+          photo: SAMPLE_PHOTO_SUNSET,
+          tag: '#週末約會',
+          likes: ['i'],
+          comments: []
+        },
+        {
+          id: 'sample-4',
+          date: fiveDaysAgo,
+          createdAt: buildTimestamp(fiveDaysAgo, '21:10'),
+          author: 'i',
+          mood: '🫶 很想你',
+          content: '睡前翻相冊看到上次一起拼圖拍的照片，突然好期待下一次短途旅行。',
+          photo: null,
+          tag: '#想你啦',
+          likes: ['v'],
+          comments: []
+        }
+      ];
+    }
+
+    function getDefaultMilestones() {
+      return [
+        {
+          id: 'ms-1',
+          title: 'v & i 戀愛半週年紀念日',
+          date: getTodayStr(),
+          note: '不知不覺已經一起走過半年啦，往後的四季也要繼續並肩！'
+        },
+        {
+          id: 'ms-2',
+          title: '第一次一起看跨年煙花',
+          date: shiftDaysStr(29),
+          note: '要在零點鐘聲響起的時候緊緊擁抱。'
+        }
+      ];
+    }
+
+    function getDefaultWishlist() {
+      return [
+        {
+          id: 'w-1',
+          proposer: '一起想的',
+          title: '晴天去郊外草地野餐吃草莓蛋糕',
+          note: '帶格子野餐墊和手沖咖啡',
+          done: true,
+          completedDate: shiftDaysStr(-12),
+          completedPhoto: SAMPLE_PHOTO_PICNIC
+        },
+        {
+          id: 'w-2',
+          proposer: 'v 提出的',
+          title: '冬天一起圍著小火鍋煮熱紅酒',
+          note: '放肉桂棒和切片橙子',
+          done: false,
+          completedDate: '',
+          completedPhoto: null
+        },
+        {
+          id: 'w-3',
+          proposer: 'i 提出的',
+          title: '帶 v 去海邊看一場凌晨日出',
+          note: '提前準備好厚外套和暖寶寶',
+          done: false,
+          completedDate: '',
+          completedPhoto: null
+        }
+      ];
+    }
+
+    function getDefaultWhispers() {
+      const now = Date.now();
+      return [
+        {
+          id: 'wh-1',
+          author: 'v',
+          title: '寫給未來一週年紀念日那天的 i 💌',
+          unlockAt: now + 1000 * 60 * 60 * 24 * 14,
+          text: '如果你看到這封信，說明我們又一起走過了一段好長好溫柔的時光！謝謝你一直這麼包容我、偏愛我，一週年快樂，我超級愛你！',
+          createdAt: now - 1000 * 60 * 60 * 5
+        },
+        {
+          id: 'wh-2',
+          author: 'i',
+          title: '給今天下班後的 v 的小紙條 🧸',
+          unlockAt: now - 1000 * 60 * 30,
+          text: '不管今天工作順不順利，見到我的那一刻就把煩惱統統交給我吧！今晚你想吃什麼我都陪你去。',
+          createdAt: now - 1000 * 60 * 60 * 2
+        }
+      ];
+    }
+
+    // -------------------- 4. 應用核心狀態 --------------------
+    let currentRoomCode = getInitialRoomCode();
+    let appState = {
+      profile: getDefaultProfile(),
+      diaries: getDefaultDiaries(),
+      milestones: getDefaultMilestones(),
+      wishlist: getDefaultWishlist(),
+      whispers: getDefaultWhispers()
+    };
+
+    const nowInit = new Date();
+    let viewYear = nowInit.getFullYear();
+    let viewMonth = nowInit.getMonth();
+    let selectedDateStr = getTodayStr();
+    let activeView = 'calendar';
+
+    let diaryPhotoData = null;
+    let wishPhotoData = null;
+
+    let db = null;
+    let authUser = null;
+    let isCloudConnected = false;
+    let unsubscribes = [];
+    const envAppId = typeof __app_id !== 'undefined' && __app_id ? __app_id : 'vi-love-calendar';
+
+    // -------------------- 5. 通用工具函數 --------------------
+    function escapeHtml(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const styleMap = {
+        info: 'bg-white border-peachDeep text-cocoa',
+        success: 'bg-white border-sage text-cocoa',
+        warn: 'bg-peachSoft border-honey text-cocoa'
+      };
+      el.className = `pointer-events-auto border-l-4 ${styleMap[type] || styleMap.info} rounded-2xl px-4 py-3 shadow-healing text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center gap-2`;
+      el.innerHTML = `<span>${type === 'success' ? '🌷' : type === 'warn' ? '🧡' : '✨'}</span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        setTimeout(() => el.remove(), 250);
+      }, 2800);
+    }
+
+    function compressImageFile(file, maxWidth = 960, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function getInitialRoomCode() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const q = params.get('room');
+        if (q && /^[A-Za-z0-9_-]{3,40}$/.test(q)) return q;
+        const h = window.location.hash.replace(/^#room=/, '');
+        if (h && /^[A-Za-z0-9_-]{3,40}$/.test(h)) return h;
+      } catch (e) {}
+      return DEFAULT_ROOM_CODE;
+    }
+
+    function parseEnvFirebaseConfig() {
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try {
+          const parsed = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+          if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+        } catch (e) {}
+      }
+      return {apiKey:"AIzaSyBuiFt1KNhjld_uyc27AXJxak5aKD7UvKA",authDomain:"v-and-i-0901.firebaseapp.com",projectId:"v-and-i-0901",storageBucket:"v-and-i-0901.firebasestorage.app",messagingSenderId:"62663055620",appId:"1:62663055620:web:5522383ca5158644645851"};
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function openLightbox(src, caption = '') {
+      if (!src) return;
+      document.getElementById('lightbox-img').src = src;
+      const capEl = document.getElementById('lightbox-caption');
+      if (caption) {
+        capEl.textContent = caption;
+        capEl.classList.remove('hidden');
+      } else {
+        capEl.classList.add('hidden');
+      }
+      openModal('lightbox-modal');
+    }
+
+    // -------------------- 6. Firebase 實時同步連接 --------------------
+    function updateSyncBanner(connected, text) {
+      isCloudConnected = connected;
+      const dot = document.getElementById('sync-status-dot');
+      const label = document.getElementById('sync-status-text');
+      document.getElementById('current-room-display').textContent = currentRoomCode;
+
+      if (connected) {
+        dot.className = 'inline-block w-2.5 h-2.5 rounded-full bg-sage';
+        label.textContent = text || '已開啟雙人實時同步';
+      } else {
+        dot.className = 'inline-block w-2.5 h-2.5 rounded-full bg-honey';
+        label.textContent = text || '預覽體驗模式（配置 Firebase 後即可雙人實時同步）';
+      }
+    }
+
+    function clearListeners() {
+      unsubscribes.forEach((fn) => {
+        try {
+          if (typeof fn === 'function') fn();
+        } catch (e) {}
+      });
+      unsubscribes = [];
+    }
+
+    function roomCol(name) {
+      return collection(db, 'artifacts', envAppId, 'public', 'data', `room_${currentRoomCode}_${name}`);
+    }
+
+    function profileDocRef() {
+      return doc(db, 'artifacts', envAppId, 'public', 'data', `room_${currentRoomCode}_meta`, 'profile');
+    }
+
+    async function connectFirebase(customConfig = null) {
+      clearListeners();
+      const config = customConfig || parseEnvFirebaseConfig();
+      if (!config || !config.apiKey || !config.projectId) {
+        updateSyncBanner(false, '預覽模式：點擊右上角「同步配置」填入 Firebase 即可多設備實時同步');
+        renderAll();
+        return;
+      }
+
+      try {
+        updateSyncBanner(false, '正在連接雲端同步空間...');
+        const app = initializeApp(config, `vi-cal-${currentRoomCode}-${Date.now()}`);
+        const auth = getAuth(app);
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        authUser = auth.currentUser;
+        if (!authUser) throw new Error('Auth failed');
+
+        db = getFirestore(app);
+        updateSyncBanner(true, '雙人實時同步已連接');
+
+        unsubscribes.push(
+          onSnapshot(
+            profileDocRef(),
+            async (snap) => {
+              if (!authUser) return;
+              if (snap.exists()) {
+                const d = snap.data();
+                appState.profile = {
+                  startDate: d.startDate || getDefaultProfile().startDate,
+                  v: { ...getDefaultProfile().v, ...(d.v || {}) },
+                  i: { ...getDefaultProfile().i, ...(d.i || {}) }
+                };
+              } else {
+                await setDoc(profileDocRef(), getDefaultProfile()).catch(() => {});
+              }
+              renderHeader();
+            },
+            (err) => console.error(err)
+          )
+        );
+
+        unsubscribes.push(
+          onSnapshot(
+            roomCol('diaries'),
+            (snap) => {
+              if (!authUser) return;
+              const list = [];
+              snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+              appState.diaries = list;
+              renderCalendar();
+              if (activeView === 'day-detail') renderDayDetail();
+            },
+            (err) => console.error(err)
+          )
+        );
+
+        unsubscribes.push(
+          onSnapshot(
+            roomCol('milestones'),
+            (snap) => {
+              if (!authUser) return;
+              const list = [];
+              snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+              appState.milestones = list;
+              renderHeader();
+              renderCalendar();
+              renderMilestones();
+              if (activeView === 'day-detail') renderDayDetail();
+              updateBadges();
+            },
+            (err) => console.error(err)
+          )
+        );
+
+        unsubscribes.push(
+          onSnapshot(
+            roomCol('wishlist'),
+            (snap) => {
+              if (!authUser) return;
+              const list = [];
+              snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+              appState.wishlist = list;
+              renderWishlist();
+              updateBadges();
+            },
+            (err) => console.error(err)
+          )
+        );
+
+        unsubscribes.push(
+          onSnapshot(
+            roomCol('whispers'),
+            (snap) => {
+              if (!authUser) return;
+              const list = [];
+              snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+              list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+              appState.whispers = list;
+              renderWhispers();
+              updateBadges();
+            },
+            (err) => console.error(err)
+          )
+        );
+      } catch (err) {
+        console.error(err);
+        updateSyncBanner(false, '未連接雲端（本地預覽模式）');
+        renderAll();
+      }
+    }
+
+    // -------------------- 7. 數據寫入操作 --------------------
+    async function updateProfile(partial) {
+      appState.profile = {
+        ...appState.profile,
+        ...partial,
+        v: { ...appState.profile.v, ...(partial.v || {}) },
+        i: { ...appState.profile.i, ...(partial.i || {}) }
+      };
+      renderHeader();
+
+      if (isCloudConnected && db && authUser) {
+        await setDoc(profileDocRef(), appState.profile, { merge: true }).catch((e) => console.error(e));
+      }
+    }
+
+    async function saveDiaryEntry(entry, syncStatusToHeader) {
+      const payload = {
+        date: entry.date,
+        createdAt: entry.createdAt,
+        author: entry.author,
+        mood: entry.mood,
+        content: entry.content,
+        photo: entry.photo || null,
+        tag: entry.tag,
+        likes: [],
+        comments: []
+      };
+
+      if (isCloudConnected && db && authUser) {
+        try {
+          await addDoc(roomCol('diaries'), payload);
+          showToast('已記錄並同步到戀愛月曆 ✨', 'success');
+        } catch (err) {
+          console.error(err);
+          showToast('同步寫入失敗，請檢查網絡或配置', 'warn');
+        }
+      } else {
+        appState.diaries.push({ id: `local-${Date.now()}`, ...payload });
+        renderCalendar();
+        if (activeView === 'day-detail') renderDayDetail();
+        showToast('已記錄到月曆（預覽模式）', 'info');
+      }
+
+      if (syncStatusToHeader) {
+        const snippet = entry.content.length > 26 ? `${entry.content.slice(0, 26)}...` : entry.content;
+        const moodPrefix = entry.mood ? `${entry.mood.split(' ')[0]} ` : '';
+        await updateProfile({
+          [entry.author]: {
+            status: `${moodPrefix}${snippet}`
+          }
+        });
+        showToast(`已同步更新 ${entry.author} 的首頁今日狀態`, 'success');
+      }
+    }
+
+    async function toggleDiaryLike(diaryId, person) {
+      const target = appState.diaries.find((d) => d.id === diaryId);
+      if (!target) return;
+      const likes = Array.isArray(target.likes) ? [...target.likes] : [];
+      const idx = likes.indexOf(person);
+      if (idx >= 0) likes.splice(idx, 1);
+      else likes.push(person);
+      target.likes = likes;
+      renderDayDetail();
+
+      if (isCloudConnected && db && authUser && !diaryId.startsWith('sample-') && !diaryId.startsWith('local-')) {
+        await updateDoc(doc(roomCol('diaries'), diaryId), { likes }).catch(() => {});
+      }
+    }
+
+    async function addDiaryComment(diaryId, author, text) {
+      const target = appState.diaries.find((d) => d.id === diaryId);
+      if (!target) return;
+      const cmt = {
+        id: `cmt-${Date.now()}`,
+        author,
+        text,
+        time: formatTimeHHMM(Date.now())
+      };
+      target.comments = [...(target.comments || []), cmt];
+      renderDayDetail();
+
+      if (isCloudConnected && db && authUser && !diaryId.startsWith('sample-') && !diaryId.startsWith('local-')) {
+        await updateDoc(doc(roomCol('diaries'), diaryId), { comments: arrayUnion(cmt) }).catch(() => {});
+      }
+    }
+
+    async function deleteDiaryEntry(diaryId) {
+      appState.diaries = appState.diaries.filter((d) => d.id !== diaryId);
+      renderCalendar();
+      if (activeView === 'day-detail') renderDayDetail();
+
+      if (isCloudConnected && db && authUser && !diaryId.startsWith('sample-') && !diaryId.startsWith('local-')) {
+        await deleteDoc(doc(roomCol('diaries'), diaryId)).catch(() => {});
+      }
+      showToast('已移除該條動態', 'info');
+    }
+
+    async function addWish(item) {
+      if (isCloudConnected && db && authUser) {
+        await addDoc(roomCol('wishlist'), item).catch((e) => console.error(e));
+        showToast('願望已加入清單 ✨', 'success');
+      } else {
+        appState.wishlist.unshift({ id: `w-${Date.now()}`, ...item });
+        renderWishlist();
+        updateBadges();
+        showToast('願望已加入清單', 'info');
+      }
+    }
+
+    async function completeWish(wishId, completedDate, completedPhoto) {
+      const target = appState.wishlist.find((w) => w.id === wishId);
+      if (!target) return;
+      target.done = true;
+      target.completedDate = completedDate;
+      target.completedPhoto = completedPhoto || null;
+      renderWishlist();
+      updateBadges();
+
+      if (isCloudConnected && db && authUser && !wishId.startsWith('w-')) {
+        await updateDoc(doc(roomCol('wishlist'), wishId), {
+          done: true,
+          completedDate,
+          completedPhoto: completedPhoto || null
+        }).catch((e) => console.error(e));
+      }
+      showToast('願望已達成並生成紀念拍立得 📸', 'success');
+    }
+
+    async function deleteWish(wishId) {
+      appState.wishlist = appState.wishlist.filter((w) => w.id !== wishId);
+      renderWishlist();
+      updateBadges();
+
+      if (isCloudConnected && db && authUser && !wishId.startsWith('w-')) {
+        await deleteDoc(doc(roomCol('wishlist'), wishId)).catch(() => {});
+      }
+    }
+
+    async function addWhisper(item) {
+      if (isCloudConnected && db && authUser) {
+        await addDoc(roomCol('whispers'), item).catch((e) => console.error(e));
+        showToast('時光悄悄話已封存投遞 ⏳', 'success');
+      } else {
+        appState.whispers.unshift({ id: `wh-${Date.now()}`, ...item });
+        renderWhispers();
+        updateBadges();
+        showToast('時光悄悄話已封存投遞', 'info');
+      }
+    }
+
+    async function deleteWhisper(id) {
+      appState.whispers = appState.whispers.filter((w) => w.id !== id);
+      renderWhispers();
+      updateBadges();
+
+      if (isCloudConnected && db && authUser && !id.startsWith('wh-')) {
+        await deleteDoc(doc(roomCol('whispers'), id)).catch(() => {});
+      }
+    }
+
+    async function addMilestone(item) {
+      if (isCloudConnected && db && authUser) {
+        await addDoc(roomCol('milestones'), item).catch((e) => console.error(e));
+        showToast('紀念日已點亮在月曆上 ❤️', 'success');
+      } else {
+        appState.milestones.push({ id: `ms-${Date.now()}`, ...item });
+        renderHeader();
+        renderCalendar();
+        renderMilestones();
+        updateBadges();
+        showToast('紀念日已添加到月曆', 'info');
+      }
+    }
+
+    async function deleteMilestone(id) {
+      appState.milestones = appState.milestones.filter((m) => m.id !== id);
+      renderHeader();
+      renderCalendar();
+      renderMilestones();
+      updateBadges();
+
+      if (isCloudConnected && db && authUser && !id.startsWith('ms-')) {
+        await deleteDoc(doc(roomCol('milestones'), id)).catch(() => {});
+      }
+    }
+
+    // -------------------- 8. 視圖切換與渲染 --------------------
+    function switchView(viewName) {
+      activeView = viewName;
+      document.querySelectorAll('.app-view').forEach((el) => el.classList.add('hidden'));
+      document.getElementById(`view-${viewName}`).classList.remove('hidden');
+
+      const navTarget = viewName === 'day-detail' ? 'calendar' : viewName;
+      document.querySelectorAll('.nav-view-btn').forEach((btn) => {
+        const isActive = btn.dataset.view === navTarget;
+        btn.className = isActive
+          ? 'nav-view-btn btn-bouncy shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold cursor-pointer flex items-center gap-1.5 bg-peachDeep text-white shadow-healing'
+          : 'nav-view-btn btn-bouncy shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold cursor-pointer flex items-center gap-1.5 bg-white text-cocoa hover:bg-peachSoft border border-peach/35';
+      });
+
+      if (viewName === 'calendar') renderCalendar();
+      if (viewName === 'day-detail') renderDayDetail();
+      if (viewName === 'wishlist') renderWishlist();
+      if (viewName === 'whispers') renderWhispers();
+      if (viewName === 'milestones') renderMilestones();
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderCalendar();
+      if (activeView === 'day-detail') renderDayDetail();
+      renderWishlist();
+      renderWhispers();
+      renderMilestones();
+      updateBadges();
+    }
+
+    function updateBadges() {
+      document.getElementById('badge-wishlist').textContent = appState.wishlist.length;
+      document.getElementById('badge-whispers').textContent = appState.whispers.length;
+      document.getElementById('badge-milestones').textContent = appState.milestones.length;
+    }
+
+    function renderHeader() {
+      const { startDate, v, i } = appState.profile;
+      document.getElementById('avatar-v-content').textContent = v.avatar || '🌷';
+      document.getElementById('avatar-i-content').textContent = i.avatar || '🧸';
+      document.getElementById('status-v-text').textContent = v.status || '今天也很想你～';
+      document.getElementById('status-i-text').textContent = i.status || '時刻準備出發～';
+
+      const days = Math.max(0, diffDaysFromToday(startDate));
+      document.getElementById('days-together-count').textContent = days;
+      document.getElementById('start-date-label').textContent = startDate || '--';
+
+      const upcoming = appState.milestones
+        .map((m) => ({ ...m, diff: -diffDaysFromToday(m.date) }))
+        .filter((m) => m.diff >= 0)
+        .sort((a, b) => a.diff - b.diff);
+
+      const countdownEl = document.getElementById('next-milestone-countdown');
+      const nameEl = document.getElementById('next-milestone-name');
+      if (upcoming.length > 0) {
+        countdownEl.textContent = upcoming[0].diff === 0 ? '就是今天 ❤️' : `${upcoming[0].diff} 天後`;
+        nameEl.textContent = upcoming[0].title;
+      } else {
+        countdownEl.textContent = '待添加';
+        nameEl.textContent = '去紀念日添加';
+      }
+    }
+
+    function renderCalendar() {
+      document.getElementById('calendar-month-title').textContent = `${viewYear}年 ${viewMonth + 1}月`;
+
+      const entriesByDate = {};
+      appState.diaries.forEach((entry) => {
+        if (!entry.date) return;
+        if (!entriesByDate[entry.date]) entriesByDate[entry.date] = [];
+        entriesByDate[entry.date].push(entry);
+      });
+
+      const milestonesByDate = {};
+      appState.milestones.forEach((m) => {
+        if (m.date) milestonesByDate[m.date] = m;
+      });
+
+      const firstDayWeekday = new Date(viewYear, viewMonth, 1).getDay();
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+      const todayStr = getTodayStr();
+
+      let cellsHtml = '';
+
+      for (let blank = 0; blank < firstDayWeekday; blank++) {
+        cellsHtml += `<div class="calendar-cell bg-apricotBg/45 border border-transparent"></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateStr = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const dayEntries = (entriesByDate[dateStr] || []).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+        const milestone = milestonesByDate[dateStr];
+        const isToday = dateStr === todayStr;
+
+        const photoEntry = dayEntries.find((e) => e.photo);
+        const hasPhoto = Boolean(photoEntry && photoEntry.photo);
+
+        const count = dayEntries.length;
+        const dotCount = Math.min(count, 3);
+        let dotsHtml = '';
+        for (let d = 0; d < dotCount; d++) {
+          dotsHtml += `<span class="inline-block w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${hasPhoto ? 'bg-white shadow-xs' : 'bg-peachDeep'}"></span>`;
+        }
+        if (count > 3) {
+          dotsHtml += `<span class="font-num text-[10px] font-extrabold leading-none ${hasPhoto ? 'text-white' : 'text-peachDeep'}">+</span>`;
+        }
+
+        const heartBadgeHtml = milestone
+          ? `<span title="${escapeHtml(milestone.title)}" class="text-xs sm:text-sm leading-none drop-shadow-xs">❤️</span>`
+          : '';
+
+        const bgStyle = hasPhoto
+          ? `style="background-image: linear-gradient(to bottom, rgba(46, 31, 24, 0.34), rgba(46, 31, 24, 0.48)), url('${escapeHtml(photoEntry.photo)}'); background-size: cover; background-position: center;"`
+          : '';
+
+        const cellColorClasses = hasPhoto
+          ? 'text-white border-peach/60'
+          : count > 0
+            ? 'bg-peachSoft/55 text-cocoa border-peach/35'
+            : 'bg-apricotBg/75 hover:bg-peachSoft/40 text-cocoa border-peach/20';
+
+        cellsHtml += `
+          <button
+            type="button"
+            data-open-date="${dateStr}"
+            ${bgStyle}
+            class="calendar-cell relative p-1.5 sm:p-2.5 border flex flex-col justify-between text-left cursor-pointer overflow-hidden ${cellColorClasses} ${isToday ? 'today-ring' : ''}"
+          >
+            <div class="flex items-start justify-between w-full gap-1">
+              <span class="font-num text-xs sm:text-base font-extrabold leading-none ${isToday && !hasPhoto ? 'text-peachDeep' : ''}">
+                ${day}
+              </span>
+              ${heartBadgeHtml}
+            </div>
+
+            <div class="flex items-center justify-center gap-1 min-h-[10px] w-full">
+              ${dotsHtml}
+            </div>
+          </button>
+        `;
+      }
+
+      document.getElementById('calendar-grid').innerHTML = cellsHtml;
+    }
+
+    function renderDayDetail() {
+      const dateObj = parseLocalDateStr(selectedDateStr);
+      const y = dateObj.getFullYear();
+      const m = dateObj.getMonth() + 1;
+      const d = dateObj.getDate();
+      const weekday = WEEKDAY_NAMES[dateObj.getDay()];
+
+      document.getElementById('detail-date-title').textContent = `${y}年${m}月${d}日 ${weekday}`;
+
+      const isToday = selectedDateStr === getTodayStr();
+      document.getElementById('backfill-day-btn-text').textContent = isToday ? '記錄這一天' : '補記這一天';
+
+      const milestone = appState.milestones.find((ms) => ms.date === selectedDateStr);
+      const bannerEl = document.getElementById('detail-milestone-banner');
+      if (milestone) {
+        document.getElementById('detail-milestone-title').textContent = milestone.title;
+        document.getElementById('detail-milestone-note').textContent = milestone.note || '屬於 v & i 的特別紀念日';
+        bannerEl.classList.remove('hidden');
+      } else {
+        bannerEl.classList.add('hidden');
+      }
+
+      const entries = appState.diaries
+        .filter((item) => item.date === selectedDateStr)
+        .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+      document.getElementById('detail-date-subtitle').textContent =
+        entries.length > 0 ? `共 ${entries.length} 條溫暖記錄 · 按時間正序排列` : '這一天還沒有記錄，點下方按鈕寫下第一條吧';
+
+      const listEl = document.getElementById('day-entries-list');
+      if (entries.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-apricotBg/75 border border-dashed border-peach/45 rounded-3xl p-10 text-center space-y-2">
+            <div class="text-4xl">🍃</div>
+            <p class="doodle-title text-lg sm:text-xl text-cocoa">這一天還是空白手帳頁</p>
+            <p class="text-xs text-cocoaMuted">點擊底部「＋ ${isToday ? '記錄這一天' : '補記這一天'}」，補上當時的心情與照片吧！</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = entries
+        .map((post) => {
+          const isV = post.author === 'v';
+          const avatar = isV ? (appState.profile.v.avatar || '🌷') : (appState.profile.i.avatar || '🧸');
+          const timeStr = post.createdAt ? formatTimeHHMM(post.createdAt) : '';
+          const tagClass = TAG_STYLES[post.tag] || 'bg-peachSoft text-peachDeep border-peach/40';
+          const likesArr = Array.isArray(post.likes) ? post.likes : [];
+          const vLiked = likesArr.includes('v');
+          const iLiked = likesArr.includes('i');
+          const commentsArr = Array.isArray(post.comments) ? post.comments : [];
+
+          const photoBlock = post.photo
+            ? `<div class="mt-3">
+                 <button
+                   type="button"
+                   data-zoom-photo="${escapeHtml(post.photo)}"
+                   data-zoom-caption="${escapeHtml(`${selectedDateStr} ${timeStr} · ${post.author} 的回憶照片`)}"
+                   class="group relative block w-full overflow-hidden rounded-2xl border border-peach/35 cursor-zoom-in"
+                 >
+                   <img src="${escapeHtml(post.photo)}" alt="回憶照片" class="w-full max-h-80 object-cover transition duration-300 group-hover:scale-[1.02]" />
+                   <span class="absolute bottom-2.5 right-2.5 bg-cocoa/65 text-white text-[11px] px-2.5 py-1 rounded-full">🔍 點擊放大</span>
+                 </button>
+               </div>`
+            : '';
+
+          const commentsBlock = commentsArr
+            .map(
+              (c) => `
+              <div class="flex items-start gap-2 text-xs bg-white/85 px-3 py-2 rounded-xl border border-peach/20">
+                <span class="font-bold ${c.author === 'v' ? 'text-peachDeep' : 'text-honey'} shrink-0">${escapeHtml(c.author)}：</span>
+                <span class="text-cocoa flex-1 break-words">${escapeHtml(c.text)}</span>
+                <span class="font-num text-[11px] text-cocoaMuted shrink-0">${escapeHtml(c.time || '')}</span>
+              </div>
+            `
+            )
+            .join('');
+
+          return `
+            <article class="bg-apricotBg/80 border border-peach/30 rounded-3xl p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-10 h-10 rounded-full ${isV ? 'bg-peachSoft border-peach' : 'bg-lemonSoft border-honey/60'} border flex items-center justify-center text-lg">
+                    ${avatar}
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="font-bold text-sm sm:text-base ${isV ? 'text-peachDeep' : 'text-honey'}">${escapeHtml(post.author)}</span>
+                      <span class="font-num text-xs font-bold text-cocoaMuted bg-white px-2 py-0.5 rounded-full border border-peach/25">🕒 ${timeStr}</span>
+                      ${post.mood ? `<span class="text-xs px-2.5 py-0.5 rounded-full bg-white text-cocoa">${escapeHtml(post.mood)}</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  data-delete-diary="${escapeHtml(post.id)}"
+                  class="text-xs text-cocoaMuted/70 hover:text-peachDeep px-2 py-1 rounded-lg cursor-pointer"
+                >
+                  刪除
+                </button>
+              </div>
+
+              <p class="text-sm sm:text-base text-cocoa leading-relaxed whitespace-pre-line">${escapeHtml(post.content)}</p>
+
+              ${photoBlock}
+
+              <div class="pt-2 flex items-center justify-between gap-2 flex-wrap">
+                <div>
+                  ${post.tag ? `<span class="inline-block text-xs font-bold px-3 py-1 rounded-full border ${tagClass}">${escapeHtml(post.tag)}</span>` : ''}
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    data-like-diary="${escapeHtml(post.id)}"
+                    data-like-person="v"
+                    class="btn-bouncy px-3 py-1 rounded-full text-xs font-bold border cursor-pointer ${
+                      vLiked ? 'bg-peachDeep text-white border-peachDeep' : 'bg-white text-cocoa border-peach/35'
+                    }"
+                  >
+                    ${vLiked ? '🧡 v' : '🤍 v'}
+                  </button>
+                  <button
+                    type="button"
+                    data-like-diary="${escapeHtml(post.id)}"
+                    data-like-person="i"
+                    class="btn-bouncy px-3 py-1 rounded-full text-xs font-bold border cursor-pointer ${
+                      iLiked ? 'bg-honey text-white border-honey' : 'bg-white text-cocoa border-peach/35'
+                    }"
+                  >
+                    ${iLiked ? '💛 i' : '🤍 i'}
+                  </button>
+                </div>
+              </div>
+
+              <div class="space-y-2 pt-1">
+                ${commentsBlock}
+                <form data-comment-form="${escapeHtml(post.id)}" class="flex items-center gap-2">
+                  <select name="commentAuthor" class="bg-white border border-peach/35 rounded-xl px-2.5 py-1.5 text-xs font-bold text-cocoa cursor-pointer">
+                    <option value="v">v</option>
+                    <option value="i">i</option>
+                  </select>
+                  <input
+                    type="text"
+                    name="commentText"
+                    required
+                    placeholder="留一句回覆..."
+                    class="flex-1 bg-white border border-peach/35 rounded-xl px-3 py-1.5 text-xs text-cocoa focus:outline-none"
+                  />
+                  <button type="submit" class="btn-bouncy px-3 py-1.5 rounded-xl bg-peachSoft text-peachDeep text-xs font-bold cursor-pointer shrink-0">
+                    發送
+                  </button>
+                </form>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function renderWishlist() {
+      const total = appState.wishlist.length;
+      const completed = appState.wishlist.filter((w) => w.done);
+      const pending = appState.wishlist.filter((w) => !w.done);
+      const pct = total > 0 ? Math.round((completed.length / total) * 100) : 0;
+
+      document.getElementById('wishlist-progress-text').textContent =
+        `已實現 ${completed.length} / ${total} 個心願（${pct}%），每一次打卡都會留下拍立得紀念照～`;
+      document.getElementById('wishlist-progress-bar').style.width = `${pct}%`;
+
+      const completedGrid = document.getElementById('wishlist-completed-grid');
+      if (completed.length === 0) {
+        completedGrid.innerHTML = `
+          <div class="col-span-full healing-card p-6 text-center text-xs sm:text-sm text-cocoaMuted">
+            還沒有已完成的願望，實現第一個心願後記得拍照打卡哦！
+          </div>
+        `;
+      } else {
+        completedGrid.innerHTML = completed
+          .map((w) => {
+            const photoSrc = w.completedPhoto || SAMPLE_PHOTO_PICNIC;
+            return `
+              <div class="polaroid-frame flex flex-col justify-between gap-2.5">
+                <div>
+                  <button
+                    type="button"
+                    data-zoom-photo="${escapeHtml(photoSrc)}"
+                    data-zoom-caption="${escapeHtml(`${w.title} · 實現於 ${w.completedDate || '甜蜜某天'}`)}"
+                    class="block w-full overflow-hidden rounded-xl border border-peach/25 cursor-zoom-in"
+                  >
+                    <img src="${escapeHtml(photoSrc)}" alt="願望完成照" class="w-full h-44 object-cover hover:scale-105 transition duration-300" />
+                  </button>
+
+                  <div class="mt-3 px-1">
+                    <div class="flex items-center justify-between gap-1 flex-wrap mb-1">
+                      <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-peachSoft text-peachDeep">
+                        ${escapeHtml(w.proposer || '一起想的')}
+                      </span>
+                      <span class="font-num text-[11px] font-bold text-sage bg-mintSoft px-2.5 py-0.5 rounded-full">
+                        ✓ ${escapeHtml(w.completedDate || '已實現')}
+                      </span>
+                    </div>
+                    <h4 class="font-hand text-base sm:text-lg text-cocoa mt-1 -rotate-1">${escapeHtml(w.title)}</h4>
+                    ${w.note ? `<p class="text-xs text-cocoaMuted mt-1">${escapeHtml(w.note)}</p>` : ''}
+                  </div>
+                </div>
+
+                <div class="flex justify-end px-1 pt-1 border-t border-peach/15">
+                  <button type="button" data-delete-wish="${escapeHtml(w.id)}" class="text-[11px] text-cocoaMuted/70 hover:text-peachDeep cursor-pointer">
+                    移除記錄
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      const pendingGrid = document.getElementById('wishlist-pending-grid');
+      if (pending.length === 0) {
+        pendingGrid.innerHTML = `
+          <div class="col-span-full healing-card p-6 text-center text-xs sm:text-sm text-cocoaMuted">
+            所有願望都實現啦！快去許下新的戀愛願望吧 ✨
+          </div>
+        `;
+      } else {
+        pendingGrid.innerHTML = pending
+          .map(
+            (w) => `
+            <div class="healing-card p-4 sm:p-5 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-lemonSoft text-amber-800 border border-amber-200">
+                    ${escapeHtml(w.proposer || '一起想的')}
+                  </span>
+                  <button type="button" data-delete-wish="${escapeHtml(w.id)}" class="text-xs text-cocoaMuted/60 hover:text-peachDeep cursor-pointer">✕</button>
+                </div>
+                <h4 class="font-bold text-sm sm:text-base text-cocoa">${escapeHtml(w.title)}</h4>
+                ${w.note ? `<p class="text-xs text-cocoaMuted mt-1">${escapeHtml(w.note)}</p>` : ''}
+              </div>
+
+              <div class="flex justify-end pt-2 border-t border-peach/20">
+                <button
+                  type="button"
+                  data-open-complete-wish="${escapeHtml(w.id)}"
+                  class="btn-bouncy px-3.5 py-1.5 rounded-xl bg-peachSoft hover:bg-peachDeep hover:text-white text-peachDeep text-xs font-bold cursor-pointer"
+                >
+                  📸 打卡完成並上傳完成照
+                </button>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+      }
+    }
+
+    function formatUnlockCountdown(msRemaining) {
+      if (msRemaining <= 0) return '已到解鎖時間';
+      const totalSec = Math.floor(msRemaining / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      if (days > 0) return `距離解鎖還有 ${days} 天 ${hours} 小時`;
+      if (hours > 0) return `距離解鎖還有 ${hours} 小時 ${mins} 分鐘`;
+      return `距離解鎖還有 ${Math.max(1, mins)} 分鐘`;
+    }
+
+    function renderWhispers() {
+      const container = document.getElementById('whispers-grid');
+      if (appState.whispers.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full healing-card p-8 text-center text-sm text-cocoaMuted">
+            信箱還是空的，寫一封定時解鎖的時光悄悄話給未來吧 💌
+          </div>
+        `;
+        return;
+      }
+
+      const now = Date.now();
+      container.innerHTML = appState.whispers
+        .map((wh) => {
+          const isV = wh.author === 'v';
+          const unlockAt = Number(wh.unlockAt || 0);
+          const isUnlocked = now >= unlockAt;
+          const unlockTimeDisplay = formatFullDateTime(unlockAt);
+
+          if (!isUnlocked) {
+            return `
+              <div class="healing-card p-5 bg-gradient-to-br from-apricotBg via-peachSoft/60 to-lemonSoft/60 border-2 border-dashed border-peach/50 flex flex-col justify-between gap-4">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${isV ? 'bg-peachDeep text-white' : 'bg-honey text-white'}">
+                      ${isV ? '🌷 來自 v 的時光信' : '🧸 來自 i 的時光信'}
+                    </span>
+                    <span class="text-xs font-bold text-peachDeep flex items-center gap-1">
+                      <span>🔒</span>
+                      <span>定時封印中</span>
+                    </span>
+                  </div>
+
+                  <h3 class="font-bold text-base text-cocoa pt-1">${escapeHtml(wh.title || '一封寫給未來的秘密信')}</h3>
+
+                  <div class="bg-white/85 rounded-2xl p-4 text-center space-y-1 border border-peach/30">
+                    <div class="text-2xl">✉️</div>
+                    <div class="font-num text-xs sm:text-sm font-extrabold text-peachDeep">
+                      ${formatUnlockCountdown(unlockAt - now)}
+                    </div>
+                    <div class="font-num text-[11px] text-cocoaMuted">
+                      解鎖時刻：${unlockTimeDisplay}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between text-[11px] text-cocoaMuted">
+                  <span>時間一到自動拆開信封 ✨</span>
+                  <button type="button" data-delete-whisper="${escapeHtml(wh.id)}" class="hover:text-peachDeep cursor-pointer">撤回信件</button>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="healing-card p-5 border-l-4 ${isV ? 'border-l-peachDeep' : 'border-l-honey'} flex flex-col justify-between gap-3">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${isV ? 'bg-peachSoft text-peachDeep' : 'bg-lemonSoft text-amber-800'}">
+                    ${isV ? '🌷 v 的悄悄話' : '🧸 i 的悄悄話'}
+                  </span>
+                  <span class="font-num text-[11px] font-bold text-sage bg-mintSoft px-2.5 py-0.5 rounded-full">
+                    🔓 已於 ${unlockTimeDisplay} 解鎖
+                  </span>
+                </div>
+
+                <h3 class="font-bold text-base text-cocoa pt-0.5">${escapeHtml(wh.title || '時光悄悄話')}</h3>
+                <p class="font-serif text-sm text-cocoa leading-relaxed whitespace-pre-line bg-apricotBg/65 p-3.5 rounded-2xl border border-peach/20">${escapeHtml(wh.text)}</p>
+              </div>
+
+              <div class="flex justify-end">
+                <button type="button" data-delete-whisper="${escapeHtml(wh.id)}" class="text-xs text-cocoaMuted/70 hover:text-peachDeep cursor-pointer">
+                  收起信紙
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderMilestones() {
+      const container = document.getElementById('milestones-list');
+      if (appState.milestones.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full healing-card p-8 text-center text-sm text-cocoaMuted">
+            還沒有添加紀念日，點擊右上角添加後會在首頁月曆顯示小愛心 ❤️
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = appState.milestones
+        .map((m) => {
+          const diff = diffDaysFromToday(m.date);
+          const badge =
+            diff > 0
+              ? `<span class="font-num text-xs font-bold px-3 py-1 rounded-full bg-peachSoft text-peachDeep">已過去 ${diff} 天</span>`
+              : diff === 0
+                ? `<span class="text-xs font-bold px-3 py-1 rounded-full bg-peachDeep text-white">❤️ 就是今天！</span>`
+                : `<span class="font-num text-xs font-bold px-3 py-1 rounded-full bg-lemonSoft text-amber-800">還有 ${Math.abs(diff)} 天</span>`;
+
+          return `
+            <div class="healing-card p-5 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 class="font-bold text-base text-cocoa flex items-center gap-1.5">
+                      <span>❤️</span>
+                      <span>${escapeHtml(m.title)}</span>
+                    </h3>
+                    <div class="font-num text-xs text-cocoaMuted mt-1">${escapeHtml(m.date)}</div>
+                  </div>
+                  ${badge}
+                </div>
+                ${m.note ? `<p class="text-xs sm:text-sm text-cocoaMuted mt-2.5">${escapeHtml(m.note)}</p>` : ''}
+              </div>
+              <div class="flex justify-end pt-2 border-t border-peach/20">
+                <button type="button" data-delete-milestone="${escapeHtml(m.id)}" class="text-xs text-cocoaMuted hover:text-peachDeep cursor-pointer">
+                  移除紀念日
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    // -------------------- 9. 事件綁定與交互初始化 --------------------
+    function openDiaryComposerForDate(targetDateStr) {
+      const form = document.getElementById('diary-form');
+      form.reset();
+      diaryPhotoData = null;
+      document.getElementById('diary-photo-preview-box').classList.add('hidden');
+      document.getElementById('diary-photo-preview-img').src = '';
+
+      const isToday = targetDateStr === getTodayStr();
+      document.getElementById('diary-modal-title').innerHTML = isToday
+        ? '<span>✍️</span><span>記錄今天的日常</span>'
+        : `<span>✍️</span><span>補記 ${targetDateStr} 的日常</span>`;
+
+      document.getElementById('diary-date-input').value = targetDateStr;
+      document.getElementById('diary-time-input').value = formatTimeHHMM(Date.now());
+      document.getElementById('sync-today-status-checkbox').checked = isToday;
+
+      document.getElementById('diary-author-input').value = 'v';
+      document.querySelectorAll('.diary-author-opt').forEach((opt) => {
+        const active = opt.dataset.selectAuthor === 'v';
+        opt.className = active
+          ? 'diary-author-opt btn-bouncy py-2 px-3 rounded-2xl text-sm font-bold bg-peachDeep text-white border border-peachDeep cursor-pointer'
+          : 'diary-author-opt btn-bouncy py-2 px-3 rounded-2xl text-sm font-bold bg-apricotBg text-cocoa border border-peach/35 cursor-pointer';
+      });
+
+      openModal('diary-modal');
+    }
+
+    function bindAllEvents() {
+      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
+
+      document.querySelectorAll('.nav-view-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchView(btn.dataset.view));
+      });
+
+      document.getElementById('prev-month-btn').addEventListener('click', () => {
+        viewMonth -= 1;
+        if (viewMonth < 0) {
+          viewMonth = 11;
+          viewYear -= 1;
+        }
+        renderCalendar();
+      });
+
+      document.getElementById('next-month-btn').addEventListener('click', () => {
+        viewMonth += 1;
+        if (viewMonth > 11) {
+          viewMonth = 0;
+          viewYear += 1;
+        }
+        renderCalendar();
+      });
+
+      document.getElementById('back-to-today-btn').addEventListener('click', () => {
+        const today = new Date();
+        viewYear = today.getFullYear();
+        viewMonth = today.getMonth();
+        renderCalendar();
+        showToast('已回到本月日曆 ✨', 'info');
+      });
+
+      document.getElementById('quick-write-today-btn').addEventListener('click', () => {
+        openDiaryComposerForDate(getTodayStr());
+      });
+
+      document.getElementById('calendar-grid').addEventListener('click', (e) => {
+        const cell = e.target.closest('[data-open-date]');
+        if (!cell) return;
+        selectedDateStr = cell.dataset.openDate;
+        switchView('day-detail');
+      });
+
+      document.getElementById('back-to-calendar-btn').addEventListener('click', () => switchView('calendar'));
+
+      document.getElementById('detail-prev-day-btn').addEventListener('click', () => {
+        const dt = parseLocalDateStr(selectedDateStr);
+        dt.setDate(dt.getDate() - 1);
+        selectedDateStr = toLocalDateStr(dt);
+        viewYear = dt.getFullYear();
+        viewMonth = dt.getMonth();
+        renderDayDetail();
+      });
+
+      document.getElementById('detail-next-day-btn').addEventListener('click', () => {
+        const dt = parseLocalDateStr(selectedDateStr);
+        dt.setDate(dt.getDate() + 1);
+        selectedDateStr = toLocalDateStr(dt);
+        viewYear = dt.getFullYear();
+        viewMonth = dt.getMonth();
+        renderDayDetail();
+      });
+
+      document.getElementById('backfill-day-btn').addEventListener('click', () => {
+        openDiaryComposerForDate(selectedDateStr);
+      });
+
+      document.getElementById('day-entries-list').addEventListener('click', async (e) => {
+        const zoomBtn = e.target.closest('[data-zoom-photo]');
+        if (zoomBtn) {
+          openLightbox(zoomBtn.dataset.zoomPhoto, zoomBtn.dataset.zoomCaption);
+          return;
+        }
+        const likeBtn = e.target.closest('[data-like-diary]');
+        if (likeBtn) {
+          await toggleDiaryLike(likeBtn.dataset.likeDiary, likeBtn.dataset.likePerson);
+          return;
+        }
+        const delBtn = e.target.closest('[data-delete-diary]');
+        if (delBtn) {
+          await deleteDiaryEntry(delBtn.dataset.deleteDiary);
+        }
+      });
+
+      document.getElementById('day-entries-list').addEventListener('submit', async (e) => {
+        const form = e.target.closest('[data-comment-form]');
+        if (!form) return;
+        e.preventDefault();
+        const text = form.elements.commentText.value.trim();
+        if (!text) return;
+        form.elements.commentText.value = '';
+        await addDiaryComment(form.dataset.commentForm, form.elements.commentAuthor.value, text);
+      });
+
+      document.querySelectorAll('.diary-author-opt').forEach((opt) => {
+        opt.addEventListener('click', () => {
+          const chosen = opt.dataset.selectAuthor;
+          document.getElementById('diary-author-input').value = chosen;
+          document.querySelectorAll('.diary-author-opt').forEach((o) => {
+            const active = o.dataset.selectAuthor === chosen;
+            o.className = active
+              ? 'diary-author-opt btn-bouncy py-2 px-3 rounded-2xl text-sm font-bold bg-peachDeep text-white border border-peachDeep cursor-pointer'
+              : 'diary-author-opt btn-bouncy py-2 px-3 rounded-2xl text-sm font-bold bg-apricotBg text-cocoa border border-peach/35 cursor-pointer';
+          });
+        });
+      });
+
+      document.getElementById('diary-file-input').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          diaryPhotoData = await compressImageFile(file);
+          document.getElementById('diary-photo-url-input').value = '';
+          document.getElementById('diary-photo-preview-img').src = diaryPhotoData;
+          document.getElementById('diary-photo-preview-box').classList.remove('hidden');
+        } catch (err) {
+          showToast('圖片處理失敗，請重試', 'warn');
+        }
+      });
+
+      document.getElementById('diary-photo-url-input').addEventListener('input', (e) => {
+        const val = e.target.value.trim();
+        if (val) {
+          diaryPhotoData = val;
+          document.getElementById('diary-photo-preview-img').src = val;
+          document.getElementById('diary-photo-preview-box').classList.remove('hidden');
+        } else {
+          diaryPhotoData = null;
+          document.getElementById('diary-photo-preview-box').classList.add('hidden');
+        }
+      });
+
+      document.getElementById('clear-diary-photo-btn').addEventListener('click', () => {
+        diaryPhotoData = null;
+        document.getElementById('diary-file-input').value = '';
+        document.getElementById('diary-photo-url-input').value = '';
+        document.getElementById('diary-photo-preview-box').classList.add('hidden');
+      });
+
+      document.getElementById('diary-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const author = document.getElementById('diary-author-input').value || 'v';
+        const dateStr = document.getElementById('diary-date-input').value || getTodayStr();
+        const timeStr = document.getElementById('diary-time-input').value || '12:00';
+        const mood = document.getElementById('diary-mood-select').value;
+        const tag = document.getElementById('diary-tag-select').value;
+        const content = document.getElementById('diary-content-input').value.trim();
+        const syncStatus = document.getElementById('sync-today-status-checkbox').checked;
+
+        if (!content) return;
+
+        await saveDiaryEntry(
+          {
+            date: dateStr,
+            createdAt: buildTimestamp(dateStr, timeStr),
+            author,
+            mood,
+            tag,
+            content,
+            photo: diaryPhotoData || null
+          },
+          syncStatus
+        );
+
+        const dt = parseLocalDateStr(dateStr);
+        viewYear = dt.getFullYear();
+        viewMonth = dt.getMonth();
+        selectedDateStr = dateStr;
+        closeModal('diary-modal');
+        renderCalendar();
+        if (activeView === 'day-detail') renderDayDetail();
+      });
+
+      document.getElementById('open-add-wish-modal-btn').addEventListener('click', () => {
+        document.getElementById('add-wish-form').reset();
+        openModal('add-wish-modal');
+      });
+
+      document.getElementById('add-wish-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const proposer = e.target.elements.wishProposer.value;
+        const title = document.getElementById('wish-title-input').value.trim();
+        const note = document.getElementById('wish-note-input').value.trim();
+        if (!title) return;
+        await addWish({
+          proposer,
+          title,
+          note,
+          done: false,
+          completedDate: '',
+          completedPhoto: null
+        });
+        closeModal('add-wish-modal');
+      });
+
+      document.getElementById('view-wishlist').addEventListener('click', async (e) => {
+        const zoomBtn = e.target.closest('[data-zoom-photo]');
+        if (zoomBtn) {
+          openLightbox(zoomBtn.dataset.zoomPhoto, zoomBtn.dataset.zoomCaption);
+          return;
+        }
+        const completeBtn = e.target.closest('[data-open-complete-wish]');
+        if (completeBtn) {
+          const wish = appState.wishlist.find((w) => w.id === completeBtn.dataset.openCompleteWish);
+          if (!wish) return;
+          wishPhotoData = null;
+          document.getElementById('complete-wish-form').reset();
+          document.getElementById('complete-wish-id-input').value = wish.id;
+          document.getElementById('complete-wish-title-preview').textContent = `✨ ${wish.title}（${wish.proposer}）`;
+          document.getElementById('complete-wish-date-input').value = getTodayStr();
+          document.getElementById('complete-wish-preview-box').classList.add('hidden');
+          openModal('complete-wish-modal');
+          return;
+        }
+        const delBtn = e.target.closest('[data-delete-wish]');
+        if (delBtn) {
+          await deleteWish(delBtn.dataset.deleteWish);
+        }
+      });
+
+      document.getElementById('complete-wish-file-input').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        wishPhotoData = await compressImageFile(file);
+        document.getElementById('complete-wish-url-input').value = '';
+        document.getElementById('complete-wish-preview-img').src = wishPhotoData;
+        document.getElementById('complete-wish-preview-box').classList.remove('hidden');
+      });
+
+      document.getElementById('complete-wish-url-input').addEventListener('input', (e) => {
+        const val = e.target.value.trim();
+        wishPhotoData = val || null;
+        if (val) {
+          document.getElementById('complete-wish-preview-img').src = val;
+          document.getElementById('complete-wish-preview-box').classList.remove('hidden');
+        } else {
+          document.getElementById('complete-wish-preview-box').classList.add('hidden');
+        }
+      });
+
+      document.getElementById('complete-wish-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('complete-wish-id-input').value;
+        const completedDate = document.getElementById('complete-wish-date-input').value || getTodayStr();
+        await completeWish(id, completedDate, wishPhotoData);
+        closeModal('complete-wish-modal');
+      });
+
+      document.getElementById('open-whisper-modal-btn').addEventListener('click', () => {
+        document.getElementById('whisper-form').reset();
+        const tomorrow = new Date(Date.now() + 24 * 3600 * 1000);
+        const offset = tomorrow.getTimezoneOffset() * 60000;
+        document.getElementById('whisper-unlock-input').value = new Date(tomorrow.getTime() - offset).toISOString().slice(0, 16);
+        openModal('whisper-modal');
+      });
+
+      document.querySelectorAll('.quick-unlock-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.quickUnlock;
+          let targetMs = Date.now();
+          if (mode === '1h') targetMs += 3600 * 1000;
+          else if (mode === 'tomorrow') targetMs += 24 * 3600 * 1000;
+          else if (mode === '30d') targetMs += 30 * 24 * 3600 * 1000;
+          const dt = new Date(targetMs);
+          const offset = dt.getTimezoneOffset() * 60000;
+          document.getElementById('whisper-unlock-input').value = new Date(dt.getTime() - offset).toISOString().slice(0, 16);
+        });
+      });
+
+      document.getElementById('whisper-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const author = e.target.elements.whisperAuthor.value;
+        const title = document.getElementById('whisper-title-input').value.trim();
+        const unlockRaw = document.getElementById('whisper-unlock-input').value;
+        const text = document.getElementById('whisper-body-input').value.trim();
+        if (!title || !text || !unlockRaw) return;
+
+        await addWhisper({
+          author,
+          title,
+          unlockAt: new Date(unlockRaw).getTime(),
+          text,
+          createdAt: Date.now()
+        });
+        closeModal('whisper-modal');
+      });
+
+      document.getElementById('whispers-grid').addEventListener('click', async (e) => {
+        const delBtn = e.target.closest('[data-delete-whisper]');
+        if (delBtn) await deleteWhisper(delBtn.dataset.deleteWhisper);
+      });
+
+      const choicesContainer = document.getElementById('avatar-emoji-choices');
+      choicesContainer.innerHTML = AVATAR_EMOJIS.map(
+        (em) =>
+          `<button type="button" data-emoji-choice="${em}" class="emoji-choice-btn h-10 rounded-xl bg-apricotBg hover:bg-peachSoft text-xl flex items-center justify-center border border-peach/30 cursor-pointer">${em}</button>`
+      ).join('');
+
+      let chosenEmoji = '🌷';
+      choicesContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-emoji-choice]');
+        if (!btn) return;
+        chosenEmoji = btn.dataset.emojiChoice;
+        document.querySelectorAll('.emoji-choice-btn').forEach((b) => b.classList.remove('ring-2', 'ring-peachDeep', 'bg-peachSoft'));
+        btn.classList.add('ring-2', 'ring-peachDeep', 'bg-peachSoft');
+      });
+
+      function openProfileEditor(person) {
+        document.getElementById('profile-target-person').value = person;
+        document.getElementById('profile-modal-title').textContent = `編輯 ${person} 的頭像與今日狀態`;
+        const current = appState.profile[person] || { avatar: '🌷', status: '' };
+        chosenEmoji = current.avatar || '🌷';
+        document.getElementById('profile-status-input').value = current.status || '';
+        document.querySelectorAll('.emoji-choice-btn').forEach((b) => {
+          b.classList.toggle('ring-2', b.dataset.emojiChoice === chosenEmoji);
+          b.classList.toggle('ring-peachDeep', b.dataset.emojiChoice === chosenEmoji);
+        });
+        openModal('profile-modal');
+      }
+
+      document.getElementById('edit-v-btn').addEventListener('click', () => openProfileEditor('v'));
+      document.getElementById('quick-status-v-btn').addEventListener('click', () => openProfileEditor('v'));
+      document.getElementById('edit-i-btn').addEventListener('click', () => openProfileEditor('i'));
+      document.getElementById('quick-status-i-btn').addEventListener('click', () => openProfileEditor('i'));
+
+      document.getElementById('profile-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const person = document.getElementById('profile-target-person').value;
+        const status = document.getElementById('profile-status-input').value.trim();
+        await updateProfile({ [person]: { avatar: chosenEmoji, status } });
+        closeModal('profile-modal');
+        showToast(`已更新 ${person} 的今日狀態`, 'success');
+      });
+
+      document.getElementById('edit-start-date-btn').addEventListener('click', () => {
+        document.getElementById('relationship-start-input').value = appState.profile.startDate || '';
+        openModal('startdate-modal');
+      });
+
+      document.getElementById('startdate-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const val = document.getElementById('relationship-start-input').value;
+        if (!val) return;
+        await updateProfile({ startDate: val });
+        closeModal('startdate-modal');
+      });
+
+      document.getElementById('open-milestone-modal-btn').addEventListener('click', () => {
+        document.getElementById('milestone-form').reset();
+        openModal('milestone-modal');
+      });
+
+      document.getElementById('milestone-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const title = document.getElementById('milestone-title-input').value.trim();
+        const date = document.getElementById('milestone-date-input').value;
+        const note = document.getElementById('milestone-note-input').value.trim();
+        if (!title || !date) return;
+        await addMilestone({ title, date, note });
+        closeModal('milestone-modal');
+      });
+
+      document.getElementById('milestones-list').addEventListener('click', async (e) => {
+        const del = e.target.closest('[data-delete-milestone]');
+        if (del) await deleteMilestone(del.dataset.deleteMilestone);
+      });
+
+      document.getElementById('open-room-modal-btn').addEventListener('click', () => {
+        document.getElementById('room-code-input').value = currentRoomCode;
+        openModal('room-modal');
+      });
+
+      document.getElementById('room-settings-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const room = document.getElementById('room-code-input').value.trim();
+        const rawJson = document.getElementById('firebase-config-json-input').value.trim();
+        let cfg = null;
+        if (rawJson) {
+          try {
+            cfg = JSON.parse(rawJson);
+          } catch (err) {
+            showToast('Firebase 配置 JSON 格式不正確', 'warn');
+            return;
+          }
+        }
+        currentRoomCode = room;
+        try {
+          window.history.replaceState(null, '', `#room=${encodeURIComponent(room)}`);
+        } catch (e) {}
+        closeModal('room-modal');
+        await connectFirebase(cfg);
+      });
+
+      document.getElementById('close-lightbox-btn').addEventListener('click', () => closeModal('lightbox-modal'));
+      document.getElementById('lightbox-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'lightbox-modal') closeModal('lightbox-modal');
+      });
+
+      setInterval(() => {
+        if (activeView === 'whispers') renderWhispers();
+      }, 30000);
+    }
+
+    // -------------------- 10. 啟動應用 --------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      bindAllEvents();
+      renderAll();
+      connectFirebase();
+    });
+  </script>
+</body>
+</html>
